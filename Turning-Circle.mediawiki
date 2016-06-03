@@ -39,9 +39,14 @@ So we plug in both of these terms, set them equal, and solve for ''x'' and ''y''
  b=tan(theta)x
  x=r=b/tan(theta)
 
-Note that this has a singularity when we are going straight. We can introduce the curvature &kappa; defined as the inverse of the radius of curvature. This will not have a singularity
+Note that this has a singularity when we are going straight. We can introduce the curvature &kappa; defined as the inverse of the radius of curvature. This will not have a singularity when we are going straight.
 
  kappa=tan(theta)/b
 
+Now we get to apply the small-angle approximation, especially well justified here. We don't know that our steering angle is proportional to the steering crank we command with the servo, since it gets fed through so many levers converting rotation to linear and back. So, we might as well say:
 
+ kappa=theta/b
 
+where &theta; is in radians.
+
+== Yaw Rate ==
