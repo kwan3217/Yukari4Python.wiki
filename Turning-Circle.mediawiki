@@ -8,4 +8,4 @@ Turning on a bicycle is some complicated gyroscopic thing that I don't completel
 
 While the steering has a constant angle, each wheel will follow a course of constant [https://en.wikipedia.org/wiki/Curvature curvature], which can be proven to be a circle. All wheels must have the same center of curvature (center of turning circle) or else some of the wheels will slide.
 
-[[Image:SteeringStraight.svg|Steering mechanism with wheels straight. We will ignore the wheels on the left]]
+[[https://github.com/kwan3217/RoboSim/blob/master/wiki_images/Steering%20Straight.svg.png]]
