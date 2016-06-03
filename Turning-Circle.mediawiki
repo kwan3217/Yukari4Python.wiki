@@ -13,3 +13,35 @@ While the steering has a constant angle, each wheel will follow a course of cons
 
 All wheels must have the same center of curvature (center of turning circle) or else some of the wheels will slide. This means that the steering wheels have to be turned at ''different angles''.
 
+[[https://github.com/kwan3217/RoboSim/blob/master/wiki_images/Steering%20Right%202.svg.png]]
+
+Now we can do some math. In general, a line hitting the Y axis has the following form:
+
+ y=mx+b
+
+In this case, we care about the line perpendicular to the front wheel tangent. Since the center of rotation is on the Y axis, ''b'' in this case is the wheelbase, and is positive. If the wheel is turned to the right, the slope of the line ''m'' will be negative, and positive conversely. We can use trigonometry to figure that given the turning angle of the wheel &theta;, the slope is 
+
+<code> m=-tan(</code>&theta;<code>)</code>
+
+Negative because &theta; is positive to the right, which causes the line to tip downward. This predicts a slope of zero when we are straight (as expected), a negative slope decreasing to negative infinity (vertical downward) when turning to the right, and increasing to positive infinity (vertical upward) when turning to the left.
+
+The center of curvature has to be on the intersection of the tangent perpendiculars of both wheels. Because of the way we chose the coordinate system, the tangent perpendicular for the back wheels is 
+
+ y=0
+
+So we plug in both of these terms, set them equal, and solve for ''x'' and ''y'':
+
+ y=0
+ y=mx+b
+ y=-tan(theta)x+b
+ y-b=-tan(theta)x
+ -b=-tan(theta)x
+ b=tan(theta)x
+ x=r=b/tan(theta)
+
+Note that this has a singularity when we are going straight. We can introduce the curvature &kappa; defined as the inverse of the radius of curvature. This will not have a singularity
+
+ kappa=tan(theta)/b
+
+
+
