@@ -7,3 +7,5 @@ In session terms, imagine you have a GPS() function which takes no input and ret
 You use the servo library to control steering and throttle, one object for each.
 
 Think about what the loop() part of the program would look. Would you have a navigate() , guide() and control() function? What would the inputs and outputs of each look like? Which routines would call the GPS() and compass() routines? Which would call the servo routines? How would the routines communicate? What would loop() look like?
+
+*[[One Possible Structure]]
