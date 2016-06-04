@@ -26,7 +26,7 @@ There is a path from this homework problem through to getting the program runnin
    GuideResult g=guide(nav);
    ControlResult c=control(g);
  } 
- 
+
 You could have something like this for your simulator:
 
  GPSResult gps() {
