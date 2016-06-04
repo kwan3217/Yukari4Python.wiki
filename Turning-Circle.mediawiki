@@ -50,3 +50,17 @@ Now we get to apply the small-angle approximation, especially well justified her
 where &theta; is in radians.
 
 == Yaw Rate ==
+Now that we know the turning radius, we want to be able to use it to predict the future history of the heading. This is actually easier than figuring the turning radius. If a robot goes one radian around a circle, its heading changes by one radian. Now, we know the radius of the turning circle, so we know how many radians it will turn for each distance forward the vehicle travels. We will call the current heading &gamma;, the distance traveled ''dy'', and the turning rate ''d''&gamma/''dy'';
+
+ dgamma=dy/r
+ dgamma/dy=1/r=kappa
+
+If the vehicle is travelling at a certain speed ''dy''/''dt'' we can use the chain rule to get the time rate of yaw ''d''&gamma/''dt'':
+
+ dgamma/dt=dgamma/dy*dy/dt
+
+Without all the fancy calculus:
+
+ gamma_dot=kappa*v
+
+It's just the curvature times the speed. See, easy!
