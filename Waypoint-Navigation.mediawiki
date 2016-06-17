@@ -26,6 +26,8 @@ Notice that these may be different from another convention you have seen, where 
 === Heading ===
 A similar term is [https://en.wikipedia.org/wiki/Heading_%28navigation%29 heading], which is the angle east of true north that a vehicle is pointing. 
 
+We will use the symbol &beta; (beta) for heading, and also measure it from 0&deg; to almost 360&deg;, or from 0 to 2&pi; radians.
+
 === Course ===
 For the robots we are considering (built into RC cars), the direction the vehicle is pointed (vehicle body axis) is the same as the direction of travel, but in boats, aircraft, or spacecraft, the direction of motion might be different than the direction the nose of the vehicle is pointed. In boats and aircraft, the direction of motion relative to the water or air is very close to the direction the vehicle is pointing, but the water or air may itself be moving, and the heading may be different from the direction of travel relative to a fixed point on the ground. On a spacecraft, the direction of motion is unrelated to the direction the spacecraft is pointed, even if it has such a concept as a "nose". In this case, the ''heading''is the direction the vehicle is pointed, and the [https://en.wikipedia.org/wiki/Course_%28navigation%29 course] is the direction it is traveling.
 
