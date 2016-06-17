@@ -5,7 +5,7 @@ Pretty simple, really. Open up Google Earth, drop a few numbered pins on the map
 We will consider navigation on a flat plane, or section of the Earth's surface small enough to treat as a flat plane. The AVC course easily fits into this.
 
 === Azimuth ===
-[https://en.wikipedia.org/wiki/Azimuth azimuth] (symbol &alpha;, alpha) is the direction from one point to another, defined as the angle east of true North of the straight line from the first point to the second. If there is a point 50 meters north and 50 meters east of your current position, then that point is at an azimuth of 45&deg;. Similarly a point 50 meters east and about 86 meters north is at an azimuth of 30&deg;. Azimuth varies from 0&deg; around to almost 360&deg; (not exactly 360&deg; but arbitrarily close, as a point at an azimuth of 360&deg; is also at 0&deg;). A point south of you would have an azimuth of 180&deg;, and one to the west would have an azimuth of 270&deg;.
+[https://en.wikipedia.org/wiki/Azimuth Azimuth] (symbol &alpha;, alpha) is the direction from one point to another, defined as the angle east of true North of the straight line from the first point to the second. If there is a point 50 meters north and 50 meters east of your current position, then that point is at an azimuth of 45&deg;. Similarly a point 50 meters east and about 86 meters north is at an azimuth of 30&deg;. Azimuth varies from 0&deg; around to almost 360&deg; (not exactly 360&deg; but arbitrarily close, as a point at an azimuth of 360&deg; is also at 0&deg;). A point south of you would have an azimuth of 180&deg;, and one to the west would have an azimuth of 270&deg;.
 
 It is basic trigonometry to figure out the azimuth of a point:
 
