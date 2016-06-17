@@ -1,0 +1,5 @@
+== Waypoints ==
+Pretty simple, really. Open up Google Earth, drop a few numbered pins on the map, and tell your robot to go to each point in order. As always, the details and nuances are where things get interesting.
+
+== Single waypoint navigation ==
+It is basic trigonometry to figure out the ''heading'', defined as the angle east of true North from one point to another. If there is a point 50 meters north and 50 meters east of your current position, then that point is at a heading of 45&deg;.
