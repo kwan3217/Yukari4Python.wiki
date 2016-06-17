@@ -29,6 +29,17 @@ A similar term is [https://en.wikipedia.org/wiki/Heading_%28navigation%29 headin
 We will use the symbol &beta; (beta) for heading, and also measure it from 0&deg; to almost 360&deg;, or from 0 to 2&pi; radians.
 
 === Course ===
-For the robots we are considering (built into RC cars), the direction the vehicle is pointed (vehicle body axis) is the same as the direction of travel, but in boats, aircraft, or spacecraft, the direction of motion might be different than the direction the nose of the vehicle is pointed. In boats and aircraft, the direction of motion relative to the water or air is very close to the direction the vehicle is pointing, but the water or air may itself be moving, and the heading may be different from the direction of travel relative to a fixed point on the ground. On a spacecraft, the direction of motion is unrelated to the direction the spacecraft is pointed, even if it has such a concept as a "nose". In this case, the ''heading''is the direction the vehicle is pointed, and the [https://en.wikipedia.org/wiki/Course_%28navigation%29 course] is the direction it is traveling.
+For the robots we are considering (built into RC cars), the direction the vehicle is pointed (vehicle body axis) is the same as the direction of travel, but in boats, aircraft, or spacecraft, the direction of motion might be different than the direction the nose of the vehicle is pointed. In boats and aircraft, the direction of motion relative to the water or air is very close to the direction the vehicle is pointing, but the water or air may itself be moving, and the heading may be different from the direction of travel relative to a fixed point on the ground. On a spacecraft, the direction of motion is unrelated to the direction the spacecraft is pointed, even if it has such a concept as a "nose". In any of these cases, the heading is the direction the vehicle is pointed, and the [https://en.wikipedia.org/wiki/Course_%28navigation%29 course] is the direction it is traveling.
 
 However, for cars, the heading and course are identical, so we won't distinguish. We will always use the term ''heading''.
+
+== One waypoint navigation ==
+If there is only one waypoint, then the problem is simple. Guidance calculates the azimuth from the robot to the waypoint using the above formulas, and asks the control system to make the heading equal to the azimuth.
+
+The only question is how do we know when we have reached the waypoint? Guidance knows about how far it is from the waypoint, and in principle can steer the robot to point exactly at the waypoint, but in practice, aiming for a target of literally zero size with a finite-sized vehicle and uncertain, noisy navigation, is asking for trouble. How close do we need to get? Is distance from the waypoint even the right concept? If we set the limit to a foot, and drive two feet to the right of the waypoint, should we turn around and go back? What does "to the right" even mean in this context?
+
+Think about the vector dot product and cross product, and see if you can come up with an answer before looking further.
+
+Do you have your own answer yet? Are you stumped? Then keep reading.
+
+The solution I have found is to not just think of the current waypoint as a target, but to think of the last waypoint (or starting position if there is no previous waypoint) as the basepoint, and think about the baseline from the base point to the waypoint. You can think about drawing a finish ''line'' through the target waypoint across (perpendicular to) the baseline and ask when you are across it. 
