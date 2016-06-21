@@ -1,0 +1,104 @@
+Yukari 4 is the version of Yukari for AVC 2016. The primary improvement is that we will actually use the full year we have to practice and work out the bugs. Yukari 4 isn't just aiming to make the turn, or even to just finish, but to make the podium. Mimimum mission success is completing the course. Full mission success is making the podium for the Micro/PBR class.
+
+The budget is still zero, plus the hardware on my bench, which includes Yukari 3.
+
+== Navigation changes ==
+I wish Yukari 3 had a wheel encoder. I tried to add one, but it didn't work in bright sunlight. I think I can build one in with a minimum amount of hardware by drilling a hole in the gearbox case, painting a spot on the gear, and putting a line-following sensor in the hole. I have paint, drills, and line-following sensors. This will put the sensor in a light-tight environment. 
+
+Handling the wheel encoder is done in the Navigation module. To the controller, the line-follower sensor is an analog sensor with voltage output. The software will read the sensor periodically (I figure either make a timer interrupt or read it on every <code>loop()</code>). The handler will then keep track of the minimum and maximum values it has ever seen, and detect an edge when we cross going up halfway between the minimum and maximum. We might put in two encoders to do quadrature direction detection, but since we only plan on going forward, I don't expect this will be a problem. We might also put in some hysteresis - it counts as a rising edge if it was low and crosses through say 0.7 of the way from low to high. Once it is high, it counts as a falling edge if it crosses back through 0.3.
+
+In any case, when the sensor handler detects an edge, it calls another routine in the nav module and tells it we have gone forward one tick. The length of a tick is known, and the heading is known from the gyroscope, so we can use simple trig to update the state:
+
+$$\Delta x=s\sin(\phi)\\
+\Delta y=s\cos(\phi)$$
+
+where $s$ is the distance the robot travels in one tick and $\phi$ is the estimated heading. If GPS is available, we use it as before to do position updates from GPRMC sentences. If not, we are eligible for the no-GPS bonus.
+
+== Guidance changes ==
+What I think is going wrong is that there is too much lag between the time that the GPS calculates a fix and the machine is able to react to it. There is also an element of lag between the time the robot passes the waypoint and it gets the next GPS point.
+
+Let's tell a story. One day, Yukari the robot is driving along, heading for the first waypoint. In fact, it's not headed for the first waypoint at all, but a point beyond the waypoint. Yukari knows about turning radii and imperfections in measurements, and never wants to steer to a point within its minimum turning radius. Therefore it aims for a point 10 meters beyond the waypoint, but switches to the next waypoint when it passes the first waypoint (not the target 10 meters beyond).
+
+Yukari passes a waypoint at 18:01:32.16UTC. At this point in time, it is on the line perpendicular to the baseline running through the waypoint. However, the next GPS fix isn't until 18:01:33.00. Since Yukari is trucking along at 3m/s, it has gone more than 2m past the waypoint before it gets a waypoint fix. It doesn't receive the message from the GPS for another 0.2 seconds, and therefore goes another 0.6m past the waypoint. Yukari doesn't know that the GPS reading has been delayed, so it doesn't take this into account. It thinks that when it receives the GPS message, that the message is current. By this point, it might be in the fence.
+
+Yukari, being a dumb robot, doesn't notice, and therefore turns a whole 3m late. By this time, it may be in the fence.
+
+Yukari 4 is a much smarter robot. First, it pays attention to the PPS pulse from the GPS. As a result, it knows when the GPS reading takes effect. Second, it remembers the last several fixes. It draws a straight line through the fixes, predicts when it will pass the waypoint, and turns at that point.
+
+More details. Previously I just wanted to record PPS because it was interesting to precisely synchronize things, but I didn't have any operational controlling reason to do so. Now I do. We put a wire from the GPS PPS to the Loginator AD5 pin, which is in turn in capture mode on timer 0, channel 2. We will track the last several GPS fixes, including their times. We can fit through the points. It won't be just a normal 2D fit, but rather two 2D fits, one through the time points and the northing, and one through the time and easting. These two lines can be considered a single parametric curve with time as the parameter.
+
+Once we have these two lines, we can find out when the dot product is zero:
+
+The predicted position at any time is:
+
+$$x_r(t)=m_xt+b_x\\
+y_r(t)=m_yt+b_y$$
+
+Or in vector form:
+
+$$\vec{r}_r(t)=\vec{m}t+\vec{b}$$
+
+where $\vec{r}_r(t)$ is the estimated position of the robot at time $t$, $\vec{m}$ is the estimated velocity, and $\vec{b}$ is the estimated position of the robot at $t=0$. The base waypoint is $\vec{r}_0=\vec{i}x_0+\vec{j}y_0$ and the next waypoint is $\vec{r}_1=\vec{i}x_1+\vec{j}y_1$. So, the vector from the robot to the waypoint is:
+
+$$\vec{\Delta r}_{r1}=\vec{i}\Delta x_{r1}+\vec{j}\Delta y_{r1}=\vec{r}_1-\vec{r}_r(t)$$
+
+(Subscripts denote relative vector from the first subscript to the second). The vector from the base waypoint to the next waypoint is a constant 
+
+$$\vec{\Delta r}_{01}=\vec{i}\Delta x_{01}+\vec{j}\Delta y_{01}=\vec{r}_1-\vec{r}_0$$
+
+and only has to be calculated when the waypoints change. So the dot product is:
+$$\begin{eqnarray}
+\vec{\Delta r}_{r1}\cdot\vec{\Delta r}_{01}=0&=&\vec{\Delta r}_{01}\cdot (\vec{r}_1-\vec{r}_r(t))\\
+ &=&\vec{\Delta r}_{01}\cdot (\vec{r}_1-(\vec{m}t+\vec{b}))\\
+ &=&\vec{\Delta r}_{01}\cdot (\vec{r}_1-\vec{m}t-\vec{b})\\
+ &=&\vec{\Delta r}_{01}\cdot \vec{r}_1-\vec{\Delta r}_{01}\cdot (\vec{m}t)-\vec{\Delta r}_{01}\cdot \vec{b}\\
+\vec{\Delta r}_{01}\cdot (\vec{m}t)&=&\vec{\Delta r}_{01}\cdot \vec{r}_1-\vec{\Delta r}_{01}\cdot \vec{b}\\
+(\vec{\Delta r}_{01}\cdot \vec{m})t&=&\vec{\Delta r}_{01}\cdot \vec{r}_1-\vec{\Delta r}_{01}\cdot \vec{b}&\mbox{Dot product linearity}\\
+t&=&\frac{\vec{\Delta r}_{01}\cdot \vec{r}_1-\vec{\Delta r}_{01}\cdot \vec{b}}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+t&=&\frac{\vec{\Delta r}_{01}\cdot (\vec{r}_1-\vec{b})}{\vec{\Delta r}_{01}\cdot \vec{m}}
+\end{eqnarray}$$
+We could end right here, but let's get things in terms of vector components and group together things which are constant with respect to the waypoint, from those things which vary with the fix.
+$$\begin{eqnarray}
+t&=&\frac{\vec{\Delta r}_{01}\cdot (\vec{r}_1-\vec{b})}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{\vec{\Delta r}_{01}\cdot ((\vec{i}x_1+\vec{j}y_1)-(\vec{i}x_b+\vec{j}y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{\vec{\Delta r}_{01}\cdot (\vec{i}x_1+\vec{j}y_1-\vec{i}x_b-\vec{j}y_b)}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{\vec{\Delta r}_{01}\cdot (\vec{i}x_1-\vec{i}x_b+\vec{j}y_1-\vec{j}y_b)}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{\vec{\Delta r}_{01}\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{(\vec{r}_{1}-\vec{r}_0)\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{(\vec{i}x_1+\vec{j}y_1-(\vec{i}x_0+\vec{j}y_0))\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{(\vec{i}x_1+\vec{j}y_1-\vec{i}x_0-\vec{j}y_0)\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{(\vec{i}x_1-\vec{i}x_0+\vec{j}y_1-\vec{j}y_0)\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{(\vec{i}(x_1-x_0)+\vec{j}(y_1-y_0))\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{(x_1-x_0)(x_1-x_b)+(y_1-y_0)(y_1-y_b)}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+(y_1-y_0)(y_1-y_b)}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+ &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{\vec{\Delta r}_{01}\cdot (\vec{i}x_m+\vec{j}y_m)}\\
+ &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{(\vec{r}_1-\vec{r}_0)\cdot (\vec{i}x_m+\vec{j}y_m)}\\
+ &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{((\vec{i}x_1+\vec{j}y_1)-(\vec{i}x_0+\vec{j}y_0))\cdot (\vec{i}x_m+\vec{j}y_m)}\\
+ &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{(\vec{i}x_1+\vec{j}y_1-\vec{i}x_0-\vec{j}y_0)\cdot (\vec{i}x_m+\vec{j}y_m)}\\
+ &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{(\vec{i}x_1-\vec{i}x_0+\vec{j}y_1-\vec{j}y_0)\cdot (\vec{i}x_m+\vec{j}y_m)}\\
+ &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{(\vec{i}(x_1-x_0)+\vec{j}(y_1-y_0))\cdot (\vec{i}x_m+\vec{j}y_m)}\\
+ &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{(x_1-x_0)x_m+(y_1-y_0)y_m}\\
+ &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
+\end{eqnarray}$$
+
+This is in full scalar form. Anything with only subscripts $0$ and $1$ are constant with constant waypoints, while anything which includes subscripts $m$ and $b$ vary with the course estimation. So we have:
+$$\begin{eqnarray}
+t&=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
+ &=&\frac{x_1^2-x_0x_1+y_1^2-y_0y_1-x_1x_b+x_0x_b-y_1y_b+y_0y_b}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
+k_a&=&x_1^2-x_0x_1+y_1^2-y_0y_1\\
+t&=&\frac{k_a+x_0x_b-x_1x_b+y_0y_b-y_1y_b}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
+t&=&\frac{k_a+x_b(x_0-x_1)+y_b(y_0-y_1)}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
+k_x&=&x_0-x_1\\
+k_y&=&y_0-y_1\\
+t&=&\frac{k_a+x_bk_x+y_bk_y}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
+t&=&\frac{k_a+x_bk_x+y_bk_y}{x_m(x_1-x_0)+y_m(y_1-y_0)}\\
+t&=&\frac{k_a+x_bk_x+y_bk_y}{-x_m(x_1-x_0)-y_m(y_0-y_1)}\\
+t&=&\frac{k_a+x_bk_x+y_bk_y}{-x_mk_x-y_mk_y}\\
+\end{eqnarray}$$
+
+All of the $k$ terms only need to be updated when we go to the next waypoint.
+=== Caveat ===
+Watch out for turns! Maybe we want to do something like the compass countdown, where we reset the remembered states whenever the yaw rate is too great. Otherwise, if the fit line runs away from the waypoint, then the time of next waypoint is in the past.
+
+This is the predicted time of waypoint passage. We can watch for this time, and if the actual time is greater than this, we change to the next waypoint. Might as well use floating point t() rather than integer TC which rolls over every minute. We watch for this time every time around loop(), not just every $GPRMC sentence. I have seen a similar technique referred to as "nowcasting", or in other words using data from the past to estimate the current state. It's not a forecast, because the estimation time (I keep wanting to type "prediction") is the present, not the future.
