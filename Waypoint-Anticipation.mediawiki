@@ -42,7 +42,7 @@ where '''r'''<sub>r</sub>(''t'') is the estimated position of the robot at time 
 
 (Subscripts denote relative vector from the first subscript to the second). The vector from the base waypoint to the next waypoint is a constant 
 
-$$\vec{\Delta r}_{01}=\vec{i}\Delta x_{01}+\vec{j}\Delta y_{01}=\vec{r}_1-\vec{r}_0$$
+*&Delta;'''r'''<sub>01</sub>='''i'''&Delta;''x''<sub>01</sub>+'''j'''&Delta;''y''<sub>01</sub>='''r'''<sub>1</sub>-'''r'''<sub>0</sub>
 
 and only has to be calculated when the waypoints change. So the dot product is:
 $$\begin{eqnarray}
