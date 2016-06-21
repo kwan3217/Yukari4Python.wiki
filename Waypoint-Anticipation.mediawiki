@@ -45,16 +45,9 @@ where '''r'''<sub>r</sub>(''t'') is the estimated position of the robot at time 
 *&Delta;'''r'''<sub>01</sub>='''i'''&Delta;''x''<sub>01</sub>+'''j'''&Delta;''y''<sub>01</sub>='''r'''<sub>1</sub>-'''r'''<sub>0</sub>
 
 and only has to be calculated when the waypoints change. So the dot product is:
-$$\begin{eqnarray}
-\vec{\Delta r}_{r1}\cdot\vec{\Delta r}_{01}=0&=&\vec{\Delta r}_{01}\cdot (\vec{r}_1-\vec{r}_r(t))\\
- &=&\vec{\Delta r}_{01}\cdot (\vec{r}_1-(\vec{m}t+\vec{b}))\\
- &=&\vec{\Delta r}_{01}\cdot (\vec{r}_1-\vec{m}t-\vec{b})\\
- &=&\vec{\Delta r}_{01}\cdot \vec{r}_1-\vec{\Delta r}_{01}\cdot (\vec{m}t)-\vec{\Delta r}_{01}\cdot \vec{b}\\
-\vec{\Delta r}_{01}\cdot (\vec{m}t)&=&\vec{\Delta r}_{01}\cdot \vec{r}_1-\vec{\Delta r}_{01}\cdot \vec{b}\\
-(\vec{\Delta r}_{01}\cdot \vec{m})t&=&\vec{\Delta r}_{01}\cdot \vec{r}_1-\vec{\Delta r}_{01}\cdot \vec{b}&\mbox{Dot product linearity}\\
-t&=&\frac{\vec{\Delta r}_{01}\cdot \vec{r}_1-\vec{\Delta r}_{01}\cdot \vec{b}}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
+*&Delta;'''r'''<sub>''r''1</sub>&x2219;&Delta;'''r'''<sub>01</sub>=0=&Delta;'''r'''<sub>01</sub>&x2219;('''r'''<sub>1</sub>-'''r'''<sub>''r''</sub>(''t''))
 t&=&\frac{\vec{\Delta r}_{01}\cdot (\vec{r}_1-\vec{b})}{\vec{\Delta r}_{01}\cdot \vec{m}}
-\end{eqnarray}$$
+
 We could end right here, but let's get things in terms of vector components and group together things which are constant with respect to the waypoint, from those things which vary with the fix.
 $$\begin{eqnarray}
 t&=&\frac{\vec{\Delta r}_{01}\cdot (\vec{r}_1-\vec{b})}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
