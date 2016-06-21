@@ -34,7 +34,7 @@ The predicted position at any time is:
 
 Or in vector form:
 
-$$\vec{r}_r(t)=\vec{m}t+\vec{b}$$
+*'''r'''<sub>''r''</sub>(''t'')='''m'''''t''+'''b'''
 
 where $\vec{r}_r(t)$ is the estimated position of the robot at time $t$, $\vec{m}$ is the estimated velocity, and $\vec{b}$ is the estimated position of the robot at $t=0$. The base waypoint is $\vec{r}_0=\vec{i}x_0+\vec{j}y_0$ and the next waypoint is $\vec{r}_1=\vec{i}x_1+\vec{j}y_1$. So, the vector from the robot to the waypoint is:
 
