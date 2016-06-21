@@ -38,7 +38,7 @@ Or in vector form:
 
 where '''r'''<sub>r</sub>(''t'') is the estimated position of the robot at time ''t'', '''m''' is the estimated velocity, and '''b''' is the estimated position of the robot at ''t''=0. The base waypoint is '''r'''<sub>0</sub>='''i'''''x''<sub>0</sub>+'''j'''''y''<sub>0</sub> and the next waypoint is '''r'''<sub>1</sub>='''i'''''x''<sub>1</sub>+'''j'''''y''<sub>1</sub>. So, the vector from the robot to the waypoint is:
 
-$$\vec{\Delta r}_{r1}=\vec{i}\Delta x_{r1}+\vec{j}\Delta y_{r1}=\vec{r}_1-\vec{r}_r(t)$$
+*&Delta;'''r'''<sub>''r''1</sub>='''i'''&Delta;''x''<sub>''r''1</sub>+'''j'''&Delta;''y''<sub>r1</sub>='''r'''<sub>1</sub>-'''r'''<sub>r</sub>(''t'')
 
 (Subscripts denote relative vector from the first subscript to the second). The vector from the base waypoint to the next waypoint is a constant 
 
