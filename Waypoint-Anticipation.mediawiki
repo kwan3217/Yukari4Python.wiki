@@ -47,56 +47,10 @@ where '''r'''<sub>r</sub>(''t'') is the estimated position of the robot at time 
 and only has to be calculated when the waypoints change. So the dot product is:
 *&Delta;'''r'''<sub>''r''1</sub>&#x2219;&Delta;'''r'''<sub>01</sub>=0=&Delta;'''r'''<sub>01</sub>&#x2219;('''r'''<sub>1</sub>-'''r'''<sub>''r''</sub>(''t''))
 
-[[Waypoint Anticipation derivation#1|Skipping much derivation]], we arrive at:
+[[Waypoint Anticipation derivation|Skipping much derivation]], we arrive at:
 
 *t=[&Delta;'''r'''<sub>01</sub>&#x2219;('''r'''<sub>1</sub>-'''b''')]/[&Delta;'''r'''<sub>01</sub>&#x2219;'''m''']
 
-We could end right here, but let's get things in terms of vector components and group together things which are constant with respect to the waypoint, from those things which vary with the fix.
-
-[[Waypoint Anticipation derivation#2|Skipping more boring algebra]], we arrive at:
-
-*''k''<sub>a</sub>=''x''<sub>1</sub><sup>2</sup>-''x''<sub>0</sub>''x''<sub>1</sub>+''y''<sub>1</sub><sup>2</sup>-''y''<sub>0</sub>''y''<sub>1</sub>
-
-$$\begin{eqnarray}
-t&=&\frac{\vec{\Delta r}_{01}\cdot (\vec{r}_1-\vec{b})}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{\vec{\Delta r}_{01}\cdot ((\vec{i}x_1+\vec{j}y_1)-(\vec{i}x_b+\vec{j}y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{\vec{\Delta r}_{01}\cdot (\vec{i}x_1+\vec{j}y_1-\vec{i}x_b-\vec{j}y_b)}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{\vec{\Delta r}_{01}\cdot (\vec{i}x_1-\vec{i}x_b+\vec{j}y_1-\vec{j}y_b)}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{\vec{\Delta r}_{01}\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{(\vec{r}_{1}-\vec{r}_0)\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{(\vec{i}x_1+\vec{j}y_1-(\vec{i}x_0+\vec{j}y_0))\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{(\vec{i}x_1+\vec{j}y_1-\vec{i}x_0-\vec{j}y_0)\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{(\vec{i}x_1-\vec{i}x_0+\vec{j}y_1-\vec{j}y_0)\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{(\vec{i}(x_1-x_0)+\vec{j}(y_1-y_0))\cdot (\vec{i}(x_1-x_b)+\vec{j}(y_1-y_b))}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{(x_1-x_0)(x_1-x_b)+(y_1-y_0)(y_1-y_b)}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+(y_1-y_0)(y_1-y_b)}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{\vec{\Delta r}_{01}\cdot \vec{m}}\\
- &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{\vec{\Delta r}_{01}\cdot (\vec{i}x_m+\vec{j}y_m)}\\
- &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{(\vec{r}_1-\vec{r}_0)\cdot (\vec{i}x_m+\vec{j}y_m)}\\
- &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{((\vec{i}x_1+\vec{j}y_1)-(\vec{i}x_0+\vec{j}y_0))\cdot (\vec{i}x_m+\vec{j}y_m)}\\
- &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{(\vec{i}x_1+\vec{j}y_1-\vec{i}x_0-\vec{j}y_0)\cdot (\vec{i}x_m+\vec{j}y_m)}\\
- &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{(\vec{i}x_1-\vec{i}x_0+\vec{j}y_1-\vec{j}y_0)\cdot (\vec{i}x_m+\vec{j}y_m)}\\
- &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{(\vec{i}(x_1-x_0)+\vec{j}(y_1-y_0))\cdot (\vec{i}x_m+\vec{j}y_m)}\\
- &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{(x_1-x_0)x_m+(y_1-y_0)y_m}\\
- &=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
-\end{eqnarray}$$
-
-This is in full scalar form. Anything with only subscripts $0$ and $1$ are constant with constant waypoints, while anything which includes subscripts $m$ and $b$ vary with the course estimation. So we have:
-$$\begin{eqnarray}
-t&=&\frac{x_1^2-x_1x_b-x_0x_1+x_0x_b+y_1^2-y_1y_b-y_0y_1+y_0y_b}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
- &=&\frac{x_1^2-x_0x_1+y_1^2-y_0y_1-x_1x_b+x_0x_b-y_1y_b+y_0y_b}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
-k_a&=&x_1^2-x_0x_1+y_1^2-y_0y_1\\
-t&=&\frac{k_a+x_0x_b-x_1x_b+y_0y_b-y_1y_b}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
-t&=&\frac{k_a+x_b(x_0-x_1)+y_b(y_0-y_1)}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
-k_x&=&x_0-x_1\\
-k_y&=&y_0-y_1\\
-t&=&\frac{k_a+x_bk_x+y_bk_y}{x_1x_m-x_0x_m+y_1y_m-y_0y_m}\\
-t&=&\frac{k_a+x_bk_x+y_bk_y}{x_m(x_1-x_0)+y_m(y_1-y_0)}\\
-t&=&\frac{k_a+x_bk_x+y_bk_y}{-x_m(x_1-x_0)-y_m(y_0-y_1)}\\
-t&=&\frac{k_a+x_bk_x+y_bk_y}{-x_mk_x-y_mk_y}\\
-\end{eqnarray}$$
-
-All of the $k$ terms only need to be updated when we go to the next waypoint.
 === Caveat ===
 Watch out for turns! Maybe we want to do something like the compass countdown, where we reset the remembered states whenever the yaw rate is too great. Otherwise, if the fit line runs away from the waypoint, then the time of next waypoint is in the past.
 
