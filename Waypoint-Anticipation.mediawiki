@@ -45,7 +45,10 @@ where '''r'''<sub>r</sub>(''t'') is the estimated position of the robot at time 
 *&Delta;'''r'''<sub>01</sub>='''i'''&Delta;''x''<sub>01</sub>+'''j'''&Delta;''y''<sub>01</sub>='''r'''<sub>1</sub>-'''r'''<sub>0</sub>
 
 and only has to be calculated when the waypoints change. So the dot product is:
-*&Delta;'''r'''<sub>''r''1</sub>&x2219;&Delta;'''r'''<sub>01</sub>=0=&Delta;'''r'''<sub>01</sub>&x2219;('''r'''<sub>1</sub>-'''r'''<sub>''r''</sub>(''t''))
+*&Delta;'''r'''<sub>''r''1</sub>&#x2219;&Delta;'''r'''<sub>01</sub>=0=&Delta;'''r'''<sub>01</sub>&x#2219;('''r'''<sub>1</sub>-'''r'''<sub>''r''</sub>(''t''))
+
+[[Waypoint Anticipation derivation 1|Skipping much derivation]], we arrive at:
+
 t&=&\frac{\vec{\Delta r}_{01}\cdot (\vec{r}_1-\vec{b})}{\vec{\Delta r}_{01}\cdot \vec{m}}
 
 We could end right here, but let's get things in terms of vector components and group together things which are constant with respect to the waypoint, from those things which vary with the fix.
