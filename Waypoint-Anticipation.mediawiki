@@ -9,10 +9,10 @@ Handling the wheel encoder is done in the Navigation module. To the controller, 
 
 In any case, when the sensor handler detects an edge, it calls another routine in the nav module and tells it we have gone forward one tick. The length of a tick is known, and the heading is known from the gyroscope, so we can use simple trig to update the state:
 
-$$\Delta x=s\sin(\phi)\\
-\Delta y=s\cos(\phi)$$
+*&Delta;''x''=''s''sin(&phi;)
+*&Delta;''y''=''s''cos(&phi;)
 
-where $s$ is the distance the robot travels in one tick and $\phi$ is the estimated heading. If GPS is available, we use it as before to do position updates from GPRMC sentences. If not, we are eligible for the no-GPS bonus.
+where ''s'' is the distance the robot travels in one tick and &phi; is the estimated heading. If GPS is available, we use it as before to do position updates from GPRMC sentences. If not, we are eligible for the no-GPS bonus.
 
 == Guidance changes ==
 What I think is going wrong is that there is too much lag between the time that the GPS calculates a fix and the machine is able to react to it. There is also an element of lag between the time the robot passes the waypoint and it gets the next GPS point.
