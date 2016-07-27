@@ -22,3 +22,16 @@ Gray code is a two-symbol encoding, like binary place-value encoding, but with a
 Imagine we had a different setup, where each sensor was reading a different stripe of white paint (a different track) which was designed to create this code:
 
 [[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/Binary%20Encoder.svg.png]]
+
+As the wheel rotates from sector 1 to sector 2, both bits have to change. Suppose the bits don't change simultaneously -- suppose the LSB changes slightly after the MSB. In this case, the code sequence will go from 1 to 3 to 2, instead of just from 1 to 2. You could have software smart enough to figure this out, I suppose, but imagine instead we come up with a code that only changes in one bit position at a time. Such a code exists, and I will prove this by exhibiting such a code:
+
+ 0  00
+ 1  01
+ 2  11
+ 3  10
+
+With this code, there are no such glitches. This is called [https://en.wikipedia.org/wiki/Gray_code Gray code], after Frank Gray, the engineer who came up with it in 1947 for this very purpose. A Gray code can be devised for any number of bits, to provide more sectors, but two bits and four sectors is plenty for our purpose. The code wheel for Gray code looks like this:
+
+[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/Gray%20Encoder.svg.png]]
+
+Notice that both the tracks are just 180&deg; arcs. You can rotate one of the tracks 90&deg;, along with its head, to get a ''single-track'' Gray code. Now that the two heads are at different angles, the radius of both heads can be made the same to arrive at the final design. A single-track two-head Gray code wheel is a convenient device for determining what quadrant a wheel is in. If we needed more accuracy, we could add more heads and a more complicated track, but quadrants are fine for our purposes.
