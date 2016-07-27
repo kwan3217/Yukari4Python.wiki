@@ -35,3 +35,5 @@ With this code, there are no such glitches. This is called [https://en.wikipedia
 [[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/Gray%20Encoder.svg.png]]
 
 Notice that both the tracks are just 180&deg; arcs. You can rotate one of the tracks 90&deg;, along with its head, to get a ''single-track'' Gray code. Now that the two heads are at different angles, the radius of both heads can be made the same to arrive at the final design. A single-track two-head Gray code wheel is a convenient device for determining what quadrant a wheel is in. If we needed more accuracy, we could add more heads and a more complicated track, but quadrants are fine for our purposes.
+
+[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/Single%20Track%20Gray%20Encoder.svg.png]]
