@@ -47,7 +47,7 @@ The QRD1114 contains a pretty normal LED, that emits in the infrared at about 94
 
 The interesting part of this sensor is the phototransistor. This part is electrically a normal [https://en.wikipedia.org/wiki/Bipolar_junction_transistor bipolar junction transistor] in [https://en.wikipedia.org/wiki/Common_emitter common emitter mode], except with no base terminal. Instead, the base is connected to a photocell which generates current which is a function of the light falling on it. The more light falling on it, the more base current, and consequently the more collector-to-emitter current. When no light is falling on the transistor, no current flows, and effectively the part is an open circuit with infinite resistance. At this point, we use a pull-up resistor to tie the sensor line to VCC and get a readout near VCC. 
 
-[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/Common%20Emitter%20Phototransistor.svg.png]]
+[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/Common%20Emitter%20Phototransistor_schem.svg.png]]
 
 If light does fall on it, current flows, and the part becomes a resistor of less than infinite resistance. With enough light, the transistor effectively becomes a short circuit, tying the sensor output to ground and getting a readout near 0V. Effectively the transistor is a resistor which varies with light, with high (approaching infinite) resistance with no light, and low (approaching zero) resistance in light. Together with the constant pullup, the whole circuit becomes a voltage divider network. We tap the middle of the network and read the sensor there.
 
