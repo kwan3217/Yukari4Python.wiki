@@ -55,6 +55,12 @@ The whole part is a diode right next to a phototransistor. The optical axes of b
 
 Since the sensor is light-activated, it can sense light other than what its own diode makes. This includes things like room light and sunlight. As such, if it is possible, it is best for the sensor and encoder wheel to be in a reasonably light-tight enclosure. The gearbox counts as such. This is the main reason that I couldn't get an external encoder working last year, because sunlight overwhelmed the diode signal.
 
+So, since the parts are mechanically combined but electrically distinct, the circuit to drive them is basically just the two parts in parallel. 
+
+[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/Encoder%20Head%20Gray%20Encoder.svg.png]]
+
+R1 is the pullup resistor for the sensor voltage divider, while R2 is the current limiter for the LED. Both circuits have common ground and both are connected to power through their respective resistors. The signal wire is connected between R1 and the phototransistor collector.
+
 == Software ==
 The outputs of the two sensors are analog voltages. To be useful to navigation, we will have to convert this to digital and process it further into wheel quadrant and rotation counts.
 
