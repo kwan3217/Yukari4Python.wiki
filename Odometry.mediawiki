@@ -79,3 +79,24 @@ The actual implementation is a few wire snips, a few globs of solder, and judici
 The outputs of the two sensors are analog voltages. To be useful to navigation, we will have to convert this to digital and process it further into wheel quadrant and rotation counts.
 
 === Analog to Digital ===
+What we would like is a simple device which returns 1 if the sensor is over black, and 0 if over light. We have that analog circuit instead. So, we need to take a couple of steps. First, we read the sensors with the Arduino analogRead() function as follows:
+
+ void setup() {
+   pinMode(A0,INPUT);
+   pinMode(A1,OUTPUT);
+   pinMode(A2,OUTPUT);
+   pinMode(A3,OUTPUT);
+   pinMode(A4,INPUT);
+   digitalWrite(A2,LOW);
+   digitalWrite(A1,HIGH);
+   digitalWrite(A3,HIGH);
+ }
+
+ void loop() {
+   regs[2]=micros();
+   regs[0]=analogRead(0);
+   regs[1]=analogRead(4);
+   regs[3]=micros();
+ }
+
+The <code>setup()</code> function sets the analog pins up properly. We use some of the analog pins as digital out specifically to supply power to each sensor. The parts draw about 15mA, so there isn't any trouble supplying that much current. The vast majority of that current is used to light the LEDs, and the output pins on an Arduino are specifically designed to be able to directly drive LEDs. The loop() part reads the analog inputs.
