@@ -64,6 +64,9 @@ R1 is the pullup resistor for the sensor voltage divider, while R2 is the curren
 [[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/Encoder%20Head_bb.svg.png]]
 
 The actual implementation is a few wire snips, a few globs of solder, and judicious use of shrink tube for strain relief and insulation. The first head I did doesn't have as much shrink tube, so hot glue is used as a substitute. Both sensors were tacked down carefully with a couple of dabs of glue -- we want as little glue as possible in the hole to foul the gears or block the light. Once they were tacked down, both sensors were then liberally flooded with glue to mechanically hold them in place. One sensor is near the top of the gear directly above the axle, and one is directly behind and on the same vertical level as the axis.
+==== References ====
+[http://www.radio-electronics.com/info/data/semicond/phototransistor/photo-transistor-circuits-symbols.php]
+
 == Software ==
 The outputs of the two sensors are analog voltages. To be useful to navigation, we will have to convert this to digital and process it further into wheel quadrant and rotation counts.
 
