@@ -10,4 +10,15 @@ The gearbox of the car has a [https://en.wikipedia.org/wiki/Differential_(mechan
 [[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/Differential%20Encoder.svg.png]]
 
 == Gray code ==
-If we only used one sensor, we could tell how fast the wheel was spinning but not which direction it was going. It might also have trouble with glitches -- IE, if the wheel was stopped such that the white stripe was close to the sensor, it might switch back and forth between black and white, and it would be hard to distinguish that from wheel spin. So, we put two sensors in, 90&deg; apart.
+If we only used one sensor, we could tell how fast the wheel was spinning but not which direction it was going. It might also have trouble with glitches -- IE, if the wheel was stopped such that the white stripe was close to the sensor, it might switch back and forth between black and white, and it would be hard to distinguish that from wheel spin. So, we put two sensors in, 90&deg; apart. With the sensors like this, we end up with a single-track, two-head Gray code sensor. 
+
+Gray code is a two-symbol encoding, like binary place-value encoding, but with a twist. First, let's look at numbers 0-3 in binary:
+
+ 0   00
+ 1   01
+ 2   10
+ 3   11
+
+Imagine we had a different setup, where each sensor was reading a different stripe of white paint (a different track) which was designed to create this code:
+
+[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/Binary%20Encoder.svg.png]]
