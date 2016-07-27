@@ -7,5 +7,6 @@ The odometer consists of two parts:
 
 The gearbox of the car has a [https://en.wikipedia.org/wiki/Differential_(mechanical_device) differential gear] as the last gear in the box, right before the axles. The differential gear is in the form of a cylinder with gear teeth around the circumference, and the axles sticking out holes along the cylinder axis. The gear is a little more than an inch across and a little less than an inch thick. The circular end faces of the cylinder are solid metal and suitable for painting. I removed the gearbox cover, painted a white stripe on the gear, and drilled two holes in the case 90&deg; apart for the optical sensors to look through.
 
+[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/Differential%20Encoder.svg.png]]
 
 == Gray code ==
