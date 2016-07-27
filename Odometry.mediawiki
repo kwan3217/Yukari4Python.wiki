@@ -51,4 +51,11 @@ If light does fall on it, current flows, and the part becomes a resistor of less
 
 Note that a higher readout means less light, although this isn't terribly interesting to us since the bar code is symmetrical and works the same whether we think of black or white as being 1 or 0. 10k&Omega; is a pretty typical value to use. Also note that this is an analog sensor, with the voltage output of the voltage divider related to the light falling on the sensor.
 
-The whole part is a diode right next to a phototransistor. The optical axes of both parts are parallel
+The whole part is a diode right next to a phototransistor. The optical axes of both parts are parallel to each other. The diode emits into a cone about its axis, and the transistor is sensitive to light in a cone about its axis. Since the parts are very close together, their axes are close also, and their cones overlap starting a small finite distance away from the detector. The farther away the sensor is from a reflective surface, the less light arrives back at the phototransistor. But, if the surface is too close, little light makes it from one to the other because the cones don't overlap as much. These two effects combine to give a maximum sensitivity to a reflective surface about 1mm away from the sensor.
+
+Since the sensor is light-activated, it can sense light other than what its own diode makes. This includes things like room light and sunlight. As such, if it is possible, it is best for the sensor and encoder wheel to be in a reasonably light-tight enclosure. The gearbox counts as such. This is the main reason that I couldn't get an external encoder working last year, because sunlight overwhelmed the diode signal.
+
+== Software ==
+The outputs of the two sensors are analog voltages. To be useful to navigation, we will have to convert this to digital and process it further into wheel quadrant and rotation counts.
+
+=== Analog to Digital ===
