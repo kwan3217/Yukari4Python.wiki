@@ -131,6 +131,6 @@ Notice that due to the noisy signal, the interpreted value switches several time
 
 So, what we do instead is use two thresholds. Since the signal starts low, we use the high threshold. The first time the first peak of noise juts above the high threshold, we immediately start using the low threshold. This way, even though the signal is noisy, the output is not.
 
-[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/NoHysteresis.svg.png]]
+[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/WithHysteresis.svg.png]]
 
 Hysteresis is pretty easy to implement in software. In hardware, a special logic gate called a [[https://en.wikipedia.org/wiki/Schmitt_trigger Schmitt trigger]] is used. This circuit effectively has the one bit of memory necessary to implement hysteresis.
