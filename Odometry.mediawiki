@@ -125,6 +125,12 @@ We solve the second problem with a technique called [https://en.wikipedia.org/wi
 
 For instance, suppose the low threshold is at 200 and the high is at 400. The sensor was previously low, lets say 150DN. Now the sensor is crossing the edge between white and black and is starting to go high. As the sensor passes 200, we don't switch to high yet. We wait for it to get all the way up to 400 before we switch. Let's say instead that we had one threshold at 300. Also suppose the signal was noisy
 
-[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/NoHysteresis.png]]
+[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/NoHysteresis.svg.png]]
 
 Notice that due to the noisy signal, the interpreted value switches several times between white and black.
+
+So, what we do instead is use two thresholds. Since the signal starts low, we use the high threshold. The first time the first peak of noise juts above the high threshold, we immediately start using the low threshold. This way, even though the signal is noisy, the output is not.
+
+[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/NoHysteresis.svg.png]]
+
+Hysteresis is pretty easy to implement in software. In hardware, a special logic gate called a [[https://en.wikipedia.org/wiki/Schmitt_trigger Schmitt trigger]] is used. This circuit effectively has the one bit of memory necessary to implement hysteresis.
