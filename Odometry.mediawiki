@@ -158,4 +158,8 @@ If the wheels were rigid and didn't slip, we could just multiply the wheel rotat
 So, we will have to calibrate things. By laying out a measured distance (I have a surveyor's tape) we can drive it and measure the time it takes to go from end to end. If we were really smart, we could have a camera on the car which looks at the tape so we get a frame-by-frame measurement of the car's travel. 
 
 === Sector Size ===
-The white stripe on the gear is about 180&deg;. I say about, because I painted it on with a paint marker and didn't take any special care to get it exactly right, even to the extent of getting the end lines straight. In fact, the gear I was painting on had 
+The white stripe on the gear is about 180&deg;. I say about, because I painted it on with a paint marker and didn't take any special care to get it exactly right, even to the extent of getting the end lines straight. In fact, the gear I was painting on has four screw heads, spaced 90&deg; around the gear. I painted one screw head, the space between it and the next screw head, that middle screw head, all the space between it and the next screw head, and that last screw head. As a consequence, the white stripe is much like the drawing on the top of this page, with a round end and therefore occupying more than 180&deg;
+
+The two sensor heads are about 90&deg; apart. I say about, because I eyeballed the sensor head positions. The top sensor is approximately at top-dead-center of the gear, and the other sensor is approximately at back-dead-center.
+
+As a result, there is no guarantee that any two sectors are the same size. When calculating speed, it would be best to compare the time of a click from one sector to the next with the time of the corresponding sector in the previous complete wheel rotation, and not from one sector to the next. IE compare click 1-2 to the previous 1-2, not click 0-1.
