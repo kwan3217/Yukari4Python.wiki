@@ -191,11 +191,38 @@ The remainder of the interface definition is the register map. All multibyte val
 
 {|
 |-
-! Address !! Name !! Size (bytes) !! R/W !! Description
+! Address !! Name !! R/W !! Signed/unsigned !! Size (bytes) !! Description
 |-
-|0x00 || ID || RO || Identifying value, indicates proper communications
+|0x00 || T0 || RO || unsigned || 4 || Timer value just before current readout
 |-
-|0x01-0x04 || T0 || RO || Timer value just before current readout, least significant byte at lowest address
+|0x04 || WC || RO || signed || 4 || Wheel quarter-rotation count. Lowest two bits are current absolute sector number, while upper 14 bits are signed two's complement count of full wheel rotations.
 |-
-|0x01-0x04 || T0_0 || RO || Timer value just before current readout, least significant byte at lowest address
+|0x08 || DT || RO || unsigned || 4 || Timer ticks since the last time this sector was seen, useful for speed calculations
+|-
+|0x0C || T1 || RO || unsigned || 4 || Timer value just after current readout
+|-
+|0x10 || ID || R/W || - || 2 || ID/Control register. Reads as 0x534B, 'SK' for St Kwan's. Write any value to either register byte to perform various resets.
+|-
+|0x12 || A0 || RO || unsigned || 2 || Raw A0 value at last readout
+|-
+|0x14 || A0_min || RO || unsigned || 2 || Lowest A0 value ever seen
+|-
+|0x16 || A0_max || RO || unsigned || 2 || Highest A0 value ever seen
+|-
+|0x18 || A0_low || RO || unsigned || 2 || A0 Low threshold for edge detection. If the sensor state is 1 and the readout is below this value, sensor state transitions to 0.
+|-
+|0x1A || A0_low || RO || unsigned || 2 || A0 High threshold for edge detection. If the sensor state is 0 and the readout is above this value, sensor state transitions to 1.
+|-
+|0x1C || A1 || RO || unsigned || 2 || Raw A1 value at last readout
+|-
+|0x1E || A1_min || RO || unsigned || 2 || Lowest A1 value ever seen
+|-
+|0x20 || A1_max || RO || unsigned || 2 || Highest A1 value ever seen
+|-
+|0x22 || A1_low || RO || unsigned || 2 || A1 Low threshold for edge detection. If the sensor state is 1 and the readout is below this value, sensor state transitions to 0.
+|-
+|0x24 || A1_low || RO || unsigned || 2 || A1 High threshold for edge detection. If the sensor state is 0 and the readout is above this value, sensor state transitions to 1.
+
 |}
+
+This part also supports a burst mode. When the address is at 0x0B and incremented, rather than going to 0x0C, it resets to 0x00. This means that you can set the pointer to 0, read 12 bytes to get the most interesting part of the sensor state, then without re-sending the address, read 12 bytes again to re-read the sensor.
