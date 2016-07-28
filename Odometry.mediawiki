@@ -100,3 +100,11 @@ What we would like is a simple device which returns 1 if the sensor is over blac
  }
 
 The <code>setup()</code> function sets the analog pins up properly. We use some of the analog pins as digital out specifically to supply power to each sensor. The parts draw about 15mA, so there isn't any trouble supplying that much current. The vast majority of that current is used to light the LEDs, and the output pins on an Arduino are specifically designed to be able to directly drive LEDs. The loop() part reads the analog inputs.
+
+Now, suppose we get a reading of 200 for one of the sensors. Is that white or black?
+
+=== Hysteresis ===
+
+Typical data from the sensor looks like this:
+
+[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/EncoderData.png]]
