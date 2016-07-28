@@ -252,3 +252,7 @@ The remainder of the interface definition is the register map. All multibyte val
 |}
 
 Other bits are ignored. If you write 0xFF, you are guaranteed to reset everything.
+
+=== Implementation ===
+The registers are implemented as an array of unsigned bytes. This memory is used as the active storage for values -- IE whenever the code references A0, it uses a pointer into this array.
+The Wire library is used to handle the low-level I2C stuff. Whenever a write (slave receive) occurs, the first byte
