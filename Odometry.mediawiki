@@ -171,4 +171,31 @@ The odometer is controlled by a dedicated Arduino Nano with an ATMega328. This i
 #The device will be an I2C slave with several registers.
 
 === GPIO ===
-The odometer software will set the digital pins 7 and 8 to reflect the interpreted value, IE 0 is white and 1 is black. Pin 7 will correspond to the sensor head on A0, while pin 8 will correspond to A1. Since this is software, it will be updated at the same rate that the loop() routine runs. The Pi could read these pins, but then you have to be careful with timing, and the Pi is notorious for not having any high-precision timing. 
+The odometer software will set the digital pins 7 and 8 to reflect the interpreted value, IE 0 is white and 1 is black. Pin 7 will correspond to the sensor head on A0, while pin 8 will correspond to A1. Since this is software, it will be updated at the same rate that the loop() routine runs. The Pi could read these pins, but then you have to be careful with timing, and the Pi is notorious for not having any high-precision timing. We have to write this code anyway, so we might as well put it on the computer which isn't doing anything else.
+
+=== I2C ===
+We will use I2C to implement the rest of the digital interface. I2C is a very low-level protocol, so we will borrow concepts from other sensors and implement a register interface. 
+
+From the I2C point of view, the sensor is considered to have a number of 8-bit registers, each with its own 8-bit address. When the master wants to write a register, it sends the I2C part address with the write bit set, the register address, then one or more data bytes, with the stop condition sent on the last byte. When it wants to read, it writes the I2C part address and register address, then commands a read of one or more bytes. We can think of this as a command to write zero bytes to a register address, followed by a read from whichever register was last addressed.
+
+The sensor (Arduino Nano) maintains a register pointer. Each time that a write command comes in, the register pointer is set to the address indicated by the command. Writes and reads then proceed from that point. If more than one byte is commanded to be read or written, the register pointer automatically increments between reads/writes. When the pointer hits the end of the register bank, it loops back to address 0.
+
+So, lets say I wanted to read four consecutive bytes, starting at address 3.
+
+*Master addresses slave and writes 1 byte, 0x03. 
+**Slave sets address pointer to 0x03
+*Master address slave and reads 4 bytes
+**Slave transmits value in registers 0x03, 0x04, 0x05, 0x06 in turn. Address pointer is 0x07 after.
+
+The remainder of the interface definition is the register map. All multibyte values are in little-endian order, IE the least significant byte is in the register with the lowest address.
+
+{|
+|-
+! Address !! Name !! Size (bytes) !! R/W !! Description
+|-
+|0x00 || ID || RO || Identifying value, indicates proper communications
+|-
+|0x01-0x04 || T0 || RO || Timer value just before current readout, least significant byte at lowest address
+|-
+|0x01-0x04 || T0_0 || RO || Timer value just before current readout, least significant byte at lowest address
+|}
