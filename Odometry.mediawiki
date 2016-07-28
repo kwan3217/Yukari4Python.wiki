@@ -187,6 +187,8 @@ So, lets say I wanted to read four consecutive bytes, starting at address 3.
 *Master address slave and reads 4 bytes
 **Slave transmits value in registers 0x03, 0x04, 0x05, 0x06 in turn. Address pointer is 0x07 after.
 
+This part also supports a burst mode. When the address is at 0x0B and incremented, rather than going to 0x0C, it resets to 0x00. This means that you can set the pointer to 0, read 12 bytes to get the most interesting part of the sensor state, then without re-sending the address, read 12 bytes again to re-read the sensor.
+
 The remainder of the interface definition is the register map. All multibyte values are in little-endian order, IE the least significant byte is in the register with the lowest address.
 
 {|
@@ -250,4 +252,3 @@ The remainder of the interface definition is the register map. All multibyte val
 |}
 
 Other bits are ignored. If you write 0xFF, you are guaranteed to reset everything.
-This part also supports a burst mode. When the address is at 0x0B and incremented, rather than going to 0x0C, it resets to 0x00. This means that you can set the pointer to 0, read 12 bytes to get the most interesting part of the sensor state, then without re-sending the address, read 12 bytes again to re-read the sensor.
