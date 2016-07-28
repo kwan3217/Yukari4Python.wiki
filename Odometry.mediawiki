@@ -211,18 +211,43 @@ The remainder of the interface definition is the register map. All multibyte val
 |-
 |0x18 || A0_low || RO || unsigned || 2 || A0 Low threshold for edge detection. If the sensor state is 1 and the readout is below this value, sensor state transitions to 0.
 |-
-|0x1A || A0_low || RO || unsigned || 2 || A0 High threshold for edge detection. If the sensor state is 0 and the readout is above this value, sensor state transitions to 1.
+|0x1A || A0_high || RO || unsigned || 2 || A0 High threshold for edge detection. If the sensor state is 0 and the readout is above this value, sensor state transitions to 1.
 |-
-|0x1C || A1 || RO || unsigned || 2 || Raw A1 value at last readout
+|0x1C || A0_lowfrac || R/W || unsigned || 1 || A0 Low threshold for edge detection as a fraction of the way from A0_min to A0_max. 0 represents exactly A0_min, while 255 represents A0_max. Default is 32, representing about 12%
 |-
-|0x1E || A1_min || RO || unsigned || 2 || Lowest A1 value ever seen
+|0x1D || A0_highfrac || R/W || unsigned || 1 || A0 Low threshold for edge detection as a fraction of the way from A0_min to A0_max. 0 represents exactly A0_min, while 255 represents A0_max. Default is 96, representing about 36%
 |-
-|0x20 || A1_max || RO || unsigned || 2 || Highest A1 value ever seen
+|0x1E || A1 || RO || unsigned || 2 || Raw A1 value at last readout
 |-
-|0x22 || A1_low || RO || unsigned || 2 || A1 Low threshold for edge detection. If the sensor state is 1 and the readout is below this value, sensor state transitions to 0.
+|0x20 || A1_min || RO || unsigned || 2 || Lowest A1 value ever seen
 |-
-|0x24 || A1_low || RO || unsigned || 2 || A1 High threshold for edge detection. If the sensor state is 0 and the readout is above this value, sensor state transitions to 1.
-
+|0x22 || A1_max || RO || unsigned || 2 || Highest A1 value ever seen
+|-
+|0x24 || A1_low || RO || unsigned || 2 || A1 Low threshold for edge detection. If the sensor state is 1 and the readout is below this value, sensor state transitions to 0.
+|-
+|0x26 || A1_low || RO || unsigned || 2 || A1 High threshold for edge detection. If the sensor state is 0 and the readout is above this value, sensor state transitions to 1.
+|-
+|0x28 || A1_lowfrac || R/W || unsigned || 1 || A1 Low threshold for edge detection as a fraction of the way from A1_min to A1_max. 0 represents exactly A1_min, while 255 represents A1_max. Default is 32, representing about 12%
+|-
+|0x29 || A1_highfrac || R/W || unsigned || 1 || A1 Low threshold for edge detection as a fraction of the way from A1_min to A1_max. 0 represents exactly A1_min, while 255 represents A1_max. Default is 96, representing about 36%
 |}
 
+*DT: This is the difference between T0 at the time that the sensor transitioned into this sector, and the T0 at the last time that the sensor transitioned into this sector. It therefore represents the time it took the wheel to rotate all the way arount to this sector in microseconds. Dividing one million by this number will give the rotation speed in rotations/second (Hz). If you cared, dividing sixty million by this number would give RPM. This value is 0xFFFFFFFF if this sector has only been seen once, and indicates that the speed is invalid. Representing speed this way handles the issue mentioned above about the sensor only being approximately 180&deg; and 90&deg;.
+*Reset: This one is a bit mask. 
+{|
+|-
+! Bit !! What gets reset
+|-
+| 0   || Wheel counter integer rotation part
+|-
+| 1   || A0 minimum
+|-
+| 2   || A0 maximum
+|-
+| 3   || A1 minimum
+|-
+| 4   || A1 maximum
+|}
+
+Other bits are ignored. If you write 0xFF, you are guaranteed to reset everything.
 This part also supports a burst mode. When the address is at 0x0B and incremented, rather than going to 0x0C, it resets to 0x00. This means that you can set the pointer to 0, read 12 bytes to get the most interesting part of the sensor state, then without re-sending the address, read 12 bytes again to re-read the sensor.
