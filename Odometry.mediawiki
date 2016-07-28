@@ -134,3 +134,8 @@ So, what we do instead is use two thresholds. Since the signal starts low, we us
 [[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/WithHysteresis.svg.png]]
 
 Hysteresis is pretty easy to implement in software. In hardware, a special logic gate called a [https://en.wikipedia.org/wiki/Schmitt_trigger Schmitt trigger] is used. This circuit effectively has the one bit of memory necessary to implement hysteresis.
+
+=== Our encoder signal ===
+We also notice from our data that the bottoms are very flat, while the tops are noisy. A transistor, including a phototransistor, has a saturation mode. In this mode, even if there is more signal at the base, the transistor is already as fully conductive as it can be. Further input signal will not increase the conductance any further. For us, the sensor is such that the white stripe drives the transistor well into saturation. We give the sensor more light than it can handle. It isn't hazardous to the sensor, its just that the sensor stops responding further. On the dark end, the sensor is not in saturation. Some light does reflect off the black metal, so some signal gets back and since the sensor is not in saturation, we actually see the variations due to things like screw heads. 
+
+As a result, we probably want both thresholds pretty close to the low end, like maybe at 10% and 30%.
