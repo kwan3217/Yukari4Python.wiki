@@ -163,3 +163,12 @@ The white stripe on the gear is about 180&deg;. I say about, because I painted i
 The two sensor heads are about 90&deg; apart. I say about, because I eyeballed the sensor head positions. The top sensor is approximately at top-dead-center of the gear, and the other sensor is approximately at back-dead-center.
 
 As a result, there is no guarantee that any two sectors are the same size. When calculating speed, it would be best to compare the time of a click from one sector to the next with the time of the corresponding sector in the previous complete wheel rotation, and not from one sector to the next. IE compare click 1-2 to the previous 1-2, not click 0-1.
+
+== Interface ==
+The odometer is controlled by a dedicated Arduino Nano with an ATMega328. This is because the Raspberry Pi does not have any ADCs. That Arduino will be running a program which reads the sensors as quickly as possible and generates output in two ways:
+
+#Digital pins 7 and 8 directly corresponds to the interpreted values of the encoders.
+#The device will be an I2C slave with several registers.
+
+=== GPIO ===
+The odometer software will set the digital pins 7 and 8 to reflect the interpreted value, IE 0 is white and 1 is black. Pin 7 will correspond to the sensor head on A0, while pin 8 will correspond to A1. Since this is software, it will be updated at the same rate that the loop() routine runs. The Pi could read these pins, but then you have to be careful with timing, and the Pi is notorious for not having any high-precision timing. 
