@@ -143,6 +143,9 @@ As a result, we probably want both thresholds pretty close to the low end, like 
 === Counting wheel rotations ===
 From here things get easy. We now have a 1 or 0 from each sensor head, and using some simple logic or a simple table, we use that as a Gray code and calculate or look up what sector we are in. Every time we click from sector 3 to sector 0, we increase the whole number wheel rotation count, and every time we click from sector 0 to sector 3, we decrease the count. If the wheel rotation count is shifted over by 2 bits, we can use the lowest 2 bits for sector number, and the upper bits for full rotation number. Don't use Gray code for the sector number, use the translated number in normal binary. In other words, the counter isn't of full rotations, but of quarter rotations. The lower two bits will be an absolute number, not dependent on startup or memory. In other words, if the encoder says we are in sector 2 when we start up, the wheel count will be 2 quarter-turns.
 
+== Details ==
+This is where the Devil is...
+
 === Speed and Distance ===
 By recording when the wheel transitions happen, we can measure the time between clicks and calculate the rotation speed from this. 
 
