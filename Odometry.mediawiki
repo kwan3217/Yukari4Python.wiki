@@ -156,3 +156,6 @@ That's the easy part.
 If the wheels were rigid and didn't slip, we could just multiply the wheel rotation count by &pi; times the wheel diameter and get the distance traveled. Since a perfectly rigid wheel does slip, those two conditions are contradictory -- we can't really do that. In practice, the designers of the car traded wheel rigidity for grip by putting soft rubber tires on them. As a consequence, the "diameter" to be used in this formula may not be the measured diameter of the tire. Furthermore, I have observed the tire actually stretch when it is spun at full speed under no load. The effective radius might be a function of speed.
 
 So, we will have to calibrate things. By laying out a measured distance (I have a surveyor's tape) we can drive it and measure the time it takes to go from end to end. If we were really smart, we could have a camera on the car which looks at the tape so we get a frame-by-frame measurement of the car's travel. 
+
+=== Sector Size ===
+The white stripe on the gear is about 180&deg;. I say about, because I painted it on with a paint marker and didn't take any special care to get it exactly right, even to the extent of getting the end lines straight. In fact, the gear I was painting on had 
