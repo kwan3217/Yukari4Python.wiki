@@ -103,8 +103,28 @@ The <code>setup()</code> function sets the analog pins up properly. We use some 
 
 Now, suppose we get a reading of 200 for one of the sensors. Is that white or black?
 
-=== Hysteresis ===
+=== Looking at the data ===
 
 Typical data from the sensor looks like this:
 
 [[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/EncoderData.png]]
+
+This is a sample of actual encoder data. On this chart, more light (white) is down and less (black) is up. Time is on the horizontal axis. The wheel was spinning at its full unloaded speed, about 27Hz. We see the two heads which are about 90&deg; out of phase as expected, generating a perfect quadrature signal. 
+
+We also see that white is at about 150DN, while black is considerably higher, but different for both sensors. This probably relates to how much glue is between the sensor head and encoder wheel in each sensor. In any case, with all of its faults, this is a pretty good signal, and is easily readable by the right software.
+
+=== Thresholds and hysteresis ===
+The obvious thing to do is to set a threshold. If the signal is below this threshold, then it is counted as white, and if above, then black. However, we need to be careful about a couple of things:
+
+# The threshold might depend on environmental conditions. What if there is a light leak? The glue used is transparent. The black and white levels might be different outside in the sun.
+# What if the wheel is stopped right over the border? The readout might joggle back and forth rapidly between black and white. With the dual-sensor encoder, this isn't that big of a deal, but it would at least generate more wheel events and possibly more computer load.
+
+We solve the first problem with a dynamic threshold. The computer attached to the sensor continually monitors the sensors and always remembers the highest and lowest value it has ever seen. The threshold is then set in between these two values.
+
+We solve the second problem with a technique called [https://en.wikipedia.org/wiki/Hysteresis hysteresis]. We actually maintain two thresholds, one at about 30% of the difference between low and high, and one about 70%. Whenever the signal ''was'' low, we use the high threshold. If the current value is above the high threshold, the sensor now reads high, and we use the low threshold to detect transitions back to low. 
+
+For instance, suppose the low threshold is at 200 and the high is at 400. The sensor was previously low, lets say 150DN. Now the sensor is crossing the edge between white and black and is starting to go high. As the sensor passes 200, we don't switch to high yet. We wait for it to get all the way up to 400 before we switch. Let's say instead that we had one threshold at 300. Also suppose the signal was noisy
+
+[[https://github.com/kwan3217/Yukari4Python/blob/master/wiki_images/NoHysteresis.png]]
+
+Notice that due to the noisy signal, the interpreted value switches several times between white and black.
