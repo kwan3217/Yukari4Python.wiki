@@ -139,3 +139,15 @@ Hysteresis is pretty easy to implement in software. In hardware, a special logic
 We also notice from our data that the bottoms are very flat, while the tops are noisy. A transistor, including a phototransistor, has a saturation mode. In this mode, even if there is more signal at the base, the transistor is already as fully conductive as it can be. Further input signal will not increase the conductance any further. For us, the sensor is such that the white stripe drives the transistor well into saturation. We give the sensor more light than it can handle. It isn't hazardous to the sensor, its just that the sensor stops responding further. On the dark end, the sensor is not in saturation. Some light does reflect off the black metal, so some signal gets back and since the sensor is not in saturation, we actually see the variations due to things like screw heads. 
 
 As a result, we probably want both thresholds pretty close to the low end, like maybe at 10% and 30%.
+
+=== Counting wheel rotations ===
+From here things get easy. We now have a 1 or 0 from each sensor head, and using some simple logic or a simple table, we use that as a Gray code and calculate or look up what sector we are in. Every time we click from sector 3 to sector 0, we increase the whole number wheel rotation count, and every time we click from sector 0 to sector 3, we decrease the count. If the wheel rotation count is shifted over by 2 bits, we can use the lowest 2 bits for sector number, and the upper bits for full rotation number. Don't use Gray code for the sector number, use the translated number in normal binary. In other words, the counter isn't of full rotations, but of quarter rotations. The lower two bits will be an absolute number, not dependent on startup or memory. In other words, if the encoder says we are in sector 2 when we start up, the wheel count will be 2 quarter-turns.
+
+=== Speed and Distance ===
+By recording when the wheel transitions happen, we can measure the time between clicks and calculate the rotation speed from this. 
+
+That's the easy part.
+
+If the wheels were rigid and didn't slip, we could just multiply the wheel rotation count by &pi; times the wheel diameter and get the distance traveled. Since a perfectly rigid wheel does slip, those two conditions are contradictory -- we can't really do that. In practice, the designers of the car traded wheel rigidity for grip by putting soft rubber tires on them. As a consequence, the "diameter" to be used in this formula may not be the measured diameter of the tire. Furthermore, I have observed the tire actually stretch when it is spun at full speed under no load. The effective radius might be a function of speed.
+
+So, we will have to calibrate things. By laying out a measured distance (I have a surveyor's tape) we can drive it and measure the time it takes to go from end to end. If we were really smart, we could have a camera on the car which looks at the tape so we get a frame-by-frame measurement of the car's travel. 
