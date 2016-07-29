@@ -189,7 +189,7 @@ So, lets say I wanted to read four consecutive bytes, starting at address 3.
 
 This part also supports a burst mode. The most important data is the time of the last click, the wheel count and sector value, and the wheel speed. We put those three registers consecutive in register space, starting at 0x00. All the other registers are available at whatever rate the master wants, but I don't anticipate them being used in flight. When the address is at 0x0B and incremented, rather than going to 0x0C, it resets to 0x00. This means that you can set the pointer to 0, read 12 bytes to get the most interesting part of the sensor state, then without re-sending the register address, read 12 bytes again to re-read the sensor.
 
-The remainder of the interface definition is the register map. All multibyte values are in little-endian order, IE the least significant byte is in the register with the lowest address. This reflects the ATmega328 and G++ compiler internals. This only documents the names -- the addresses haven't firmed up yet, so refer to the [https://github.com/kwan3217/arduino/Robodometer/Robodometer.ino source code] for the current assignment
+The remainder of the interface definition is the register map. All multibyte values are in little-endian order, IE the least significant byte is in the register with the lowest address. This reflects the ATmega328 and G++ compiler internals. This only documents the names -- the addresses haven't firmed up yet, so refer to the [https://github.com/kwan3217/arduino/blob/master/Robodometer/Robodometer.ino source code] for the current assignment
 
 {|
 |-
