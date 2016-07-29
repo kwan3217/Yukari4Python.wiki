@@ -187,7 +187,7 @@ So, lets say I wanted to read four consecutive bytes, starting at address 3.
 *Master address slave and reads 4 bytes
 **Slave transmits value in registers 0x03, 0x04, 0x05, 0x06 in turn. Address pointer is 0x07 after.
 
-This part also supports a burst mode. When the address is at 0x0B and incremented, rather than going to 0x0C, it resets to 0x00. This means that you can set the pointer to 0, read 12 bytes to get the most interesting part of the sensor state, then without re-sending the address, read 12 bytes again to re-read the sensor.
+This part also supports a burst mode. The most important data is the time of the last click, the wheel count and sector value, and the wheel speed. We put those three registers consecutive in register space, starting at 0x00. All the other registers are available at whatever rate the master wants, but I don't anticipate them being used in flight. When the address is at 0x0B and incremented, rather than going to 0x0C, it resets to 0x00. This means that you can set the pointer to 0, read 12 bytes to get the most interesting part of the sensor state, then without re-sending the register address, read 12 bytes again to re-read the sensor.
 
 The remainder of the interface definition is the register map. All multibyte values are in little-endian order, IE the least significant byte is in the register with the lowest address. This reflects the ATmega328 and G++ compiler internals. This only documents the names -- the addresses haven't firmed up yet, so refer to the [https://github.com/kwan3217/arduino/Robodometer/Robodometer.ino source code] for the current assignment
 
@@ -195,13 +195,11 @@ The remainder of the interface definition is the register map. All multibyte val
 |-
 ! Name !! R/W !! Signed/unsigned !! Size (bytes) !! Description
 |-
-| T0 || RO || unsigned || 4 || Timer value just before current readout
+| T  || RO || unsigned || 4 || Timer value just before readout where last sector click occurred
 |-
 | WC || RO || signed || 4 || Wheel quarter-rotation count. Lowest two bits are current absolute sector number, while upper 14 bits are signed two's complement count of full wheel rotations.
 |-
 | DT || RO || unsigned || 4 || Timer ticks since the last time this sector was seen, useful for speed calculations
-|-
-| T1 || RO || unsigned || 4 || Timer value just after current readout
 |-
 | ID || RO || - || 2 || ID register. Reads as 0x534B, 'SK' for St Kwan's.
 |-
@@ -222,8 +220,8 @@ The remainder of the interface definition is the register map. All multibyte val
 | A[0..1]_highfrac || R/W || unsigned || 1 || High threshold for edge detection as a fraction of the way from min to max. 0 represents exactly min, while 255 represents max. Default is 96, representing about 36%
 |}
 
-*DT: This is the difference between T0 at the time that the sensor transitioned into this sector, and the T0 at the last time that the sensor transitioned into this sector. It therefore represents the time it took the wheel to rotate all the way arount to this sector in microseconds. Dividing one million by this number will give the rotation speed in rotations/second (Hz). If you cared, dividing sixty million by this number would give RPM. This value is 0xFFFFFFFF if this sector has only been seen once, and indicates that the speed is invalid. Representing speed this way handles the issue mentioned above about the sensor only being approximately 180&deg; and 90&deg;.
-*Reset: This one is a bit mask. 
+*DT: This is the difference between T0 at the time that the sensor transitioned into this sector, and the T0 at the last time that the sensor transitioned into this sector. It therefore represents the time it took the wheel to rotate all the way arount to this sector in microseconds. Dividing one million by this number will give the rotation speed in rotations/second (Hz). If you cared, dividing sixty million by this number would give RPM. This value is 0xFFFFFFFF if this sector has only been seen once, and indicates that the speed is invalid. Representing speed this way handles the issue mentioned above about the sensor only being approximately 180&deg; and 90&deg;. So for instance, if the current sector is 2, DT represents the time between the previous time it clicked into sector 2 and the current time. Once the sector increments to 3, DT will represent the time between the previous time it clicked into sector 3, not sector 2 or any other sector. The rationale is that the speed is integrated and smoothed out over a full rotation, but available once every quarter-rotation. If the sectors were perfect and the wheel was rotating at constant speed, all sectors would give the same value. Since the sectors are not perfect but the code would have to assume that they are, measuring rotation from one sector to the next would represent a rotation of not exactly 90&deg; and not exactly the same size as all other sectors, so not exactly the true rotation speed. Complete rotations from one sector back to the same sector ''are'' perfect.
+*Reset: This one is a bit mask. Writing a 1 to each position resets the corresponding values, while writing a 0 has no effect. Bits positions not mentioned here are reserved, but if you write 0xFFFF, you are guaranteed to reset everything. If all the bits you care about are in one or the other byte of this double-byte register, you only have to write that one.
 {|
 |-
 ! Bit !! What gets reset
@@ -232,14 +230,14 @@ The remainder of the interface definition is the register map. All multibyte val
 |-
 | 1   || A0 minimum
 |-
-| 2   || A0 maximum
+| 2   || A1 minimum
 |-
-| 3   || A1 minimum
+| 3   || A0 maximum
 |-
 | 4   || A1 maximum
+|-
+| 5   || Fractional limits set back to default
 |}
-
-Other bits are ignored. If you write 0xFF, you are guaranteed to reset everything.
 
 === Implementation ===
 The registers are implemented as an array of unsigned bytes. This memory is used as the active storage for values -- IE whenever the code references A0, it uses a pointer into this array.
