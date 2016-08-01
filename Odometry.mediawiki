@@ -248,8 +248,8 @@ Now that we have wheel clicks, what do we do with them?
 
 If we didn't have a compass or some way of measuring heading, then we would be lost. If we do have an accurate compass, and we are going in a straight line, then we can use simple trigonometry to figure out our change in northing and easting
 
-*&Delta;''e''=&Delta;sin(&beta;)
-*&Delta;''n''=&Delta;cos(&beta;)
+*&Delta;''e''=&Delta;''s''sin(&beta;)
+*&Delta;''n''=&Delta;''s''cos(&beta;)
 
 where:
 
@@ -257,3 +257,4 @@ where:
 *''e'' is easting
 *''n'' is northing
 *&beta; is heading east of true north.
+*''s'' is the distance traveled as reported by the odometer. 
