@@ -242,3 +242,18 @@ The remainder of the interface definition is the register map. All multibyte val
 === Implementation ===
 The registers are implemented as an array of unsigned bytes. This memory is used as the active storage for values -- IE whenever the code references A0, it uses a pointer into this array.
 The Wire library is used to handle the low-level I2C stuff. Whenever a write (slave receive) occurs, the first byte
+
+== Navigation ==
+Now that we have wheel clicks, what do we do with them?
+
+If we didn't have a compass or some way of measuring heading, then we would be lost. If we do have an accurate compass, and we are going in a straight line, then we can use simple trigonometry to figure out our change in northing and easting
+
+*&Delta;''e''=&Delta;sin(&beta;)
+*&Delta;''n''=&Delta;cos(&beta;)
+
+where:
+
+*&Delta; is the universal symbol for "change in" a certain variable
+*''e'' is easting
+*''n'' is northing
+*&beta; is heading east of true north.
