@@ -258,3 +258,22 @@ where:
 *''n'' is northing
 *&beta; is heading east of true north.
 *''s'' is the distance traveled as reported by the odometer. 
+
+If we are maneuvering, then two things need to be taken into account:
+
+# The robot isn't traveling in a straight line, so the distance we measure is greater than the actual distance to the new point
+# The heading isn't constant so we need to pick a representative heading
+
+For the first item, the easy approximation is to ignore it and just go in a straight line. The more complicated approximation is to use the distance traveled as a chord length, and the angle of the chord is the change in heading.
+
+For the second item, the easy approximation is to use the current heading. The more complicated approximation is to use the mean of the heading at the beginning and end.
+
+Both of these approximations can be eliminated by using a chord formula, and presuming only that the change in heading is constant. That formula can be determined, but it's not interesting at this point.
+
+The issue with using the odometer and compass as the sole navigation sensors is that if either one has an inaccurate calibration or accumulates error (drifts) then there is nothing to correct it. So, we should use the GPS along with the compass and odometer. Now how do we combine things?
+
+Since the GPS is delayed, we have the following timeline:
+
+# The PPS for the next fix arrives. We clear the odometer accumulators and keep track further from this point. However, because we don't have a position yet, we can't 
+# Several odometer clicks arrive. We accumulate the change in northing and easting from the PPS
+# The GPS position arrives. Now we know what the 
