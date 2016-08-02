@@ -276,4 +276,6 @@ Since the GPS is delayed, we have the following timeline:
 
 # The PPS for the next fix arrives. We clear the odometer accumulators and keep track further from this point. However, because we don't have a position yet, we can't 
 # Several odometer clicks arrive. We accumulate the change in northing and easting from the PPS
-# The GPS position arrives. Now we know what the 
+# The GPS position arrives. Now we know what the position was back at the time of the PPS, so we can convert the delta-position into an absolute position.
+# More odometer clicks arrive. We accumulate the absolute northing and easting, because we have a GPS position to base it on.
+# The PPS for the following fix arrives. Now what? We don't have a position yet, so we can't use the following odometer clicks to get an absolute position relative to this fix. But, if we reset the delta-position accumulators, we can't do positioning from the previous PPS either.
