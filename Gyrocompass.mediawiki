@@ -84,3 +84,13 @@ The symbol for the conjugate of quaternion '''q''' is '''q'''' (q-prime).
 To transform a vector '''v'''<sub>from</sub> from one frame to another with a quaternion '''q''', you use quaternion concatenation (multiplication). First, the vector is treated as a quaternion with zero real part, IE it is a pure vector number, as would be expected. Then, the following operation is performed:
 
 *'''v'''<sub>to</sub>='''q''' '''v'''<sub>from</sub> '''q''''
+
+This can be proven, but doing so doesn't add much to our understanding. You can look up the proof on Wikipedia, or accept it as a recipe.
+
+=== Quaternion derivative ===
+Now we are getting to the good part. 
+
+If you measure the rotation rate of the robot frame with respect to the ground, ''in the robot frame'', you can use this to calculate the derivative of the 
+
+=== References ===
+[http://dx.doi.org/10.2514/2.2824 AIAA 2000-4302] ''A Review of Attitude Kinematics for Aircraft Flight Simulation''
