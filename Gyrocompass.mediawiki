@@ -114,7 +114,11 @@ Now, we do the following:
 #Use the quaternion to tranform the nose vector of the robot from the robot frame to the ground frame
 #Use <code>atan2()</code> to get the heading from the nose vector in ground frame coordinates
 
+==== Trig-land ====
 This is all relatively straightforward. It mostly requires multiply and add, along with a couple of divide and square root. The only trigonometry is to transform from vector to heading in degrees.
+
+Note that even though the definition of the orientation quaternion in terms of the axis and angle requires trigonometry, none of the numerical integration does. It may require trigonometry to calculate the original orientation quaternion of the robot, but once we have that, updating it does not require trig. The only transition to trig-land is the conversion from heading vector to heading angle. If only the sine and cosine of the heading is needed, you might even be able to skip this.
+
 
 === Jeppesen's Law of Signs ===
 One thing to be careful about is positive/negative signs. There are several equivalent forms of the quaternion transformation, which depend on whether measurements are taken in the robot frame or ground frame, whether the quaternion conjugation is done first or last, whether the vector is in the ground or robot frame, and so on. It is easy to get these forms mixed up, and the only practical way to make sure you have it right is to actually program it and run it on the real robot. Not even a simulator will help, if the simulator doesn't use the same convention as the real robot.
