@@ -12,6 +12,8 @@ where:
 *''m''<sub>&beta;</sub> is the sensitivity. Since we multiply DN by this number to get radians/second, the units of ''m''<sub>&beta;</sub> are (radians/second)/DN.
 *''b''<sub>&beta;</sub> is the offset in radians/second. When the sensor is sitting perfectly still, it may not report zero DN. The sensor may report a two's complement signed number, with rotation one way as positive and rotation the other way as negative, In this case the design zero-rate value is intended to be zero, but sensor errors make it nonzero. Or, the sensor may report an unsigned number, in which case zero DN is the full-scale rotation rate one direction, while all ones is the full-scale rotation rate the other direction, and the design zero-rotation measurement is specifically nonzero.
 
+To make use of this derivative, we multiply the heading rate by the time over which the heading changed, and add it to our original heading. It is a straightforward numerical integration.
+
 === Calibration ===
 ==== Zero-rate offset: Average-G ====
 Measuring the zero-rate offset ''b''<sub>&beta;</sub> is pretty simple, since it is easy to get the robot in that condition: Just stop the robot. When the robot is sitting at the start line before we tell it to go, it is in perfect condition to measure this offset.
