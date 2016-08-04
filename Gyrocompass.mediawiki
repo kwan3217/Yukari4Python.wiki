@@ -114,6 +114,9 @@ Now, we do the following:
 
 This is all relatively straightforward. It mostly requires multiply and add, along with a couple of divide and square root. The only trigonometry is to transform from vector to heading in degrees.
 
+=== Jeppesen's Law of Signs ===
+One thing to be careful about is positive/negative signs. There are several equivalent forms of the quaternion transformation, which depend on whether measurements are taken in the robot frame or ground frame, whether the quaternion conjugation is done first or last, whether the vector is in the ground or robot frame, and so on. It is easy to get these forms mixed up, and the only practical way to make sure you have it right is to actually program it and run it on the real robot. Not even a simulator will help, if the simulator doesn't use the same convention as the real robot.
+
 === Calibration ===
 In the 2D case, we only calibrated one axis. For the 3D case, we will calibrate everything in a converging process.
 
