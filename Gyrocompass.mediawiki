@@ -67,9 +67,6 @@ In particular, if the rotation angle is zero, then the vector parts are multipli
 
 All quaternions that represent a rotation have unit length, meaning the sum of the squares of each component is equal to 1. This is much like a unit vector, where the sum of the squares of all three components equal 1. We call these ''unit quaternions''. There are quaternions which aren't unit quaternions, but they don't represent rotations.
 
-=== Vector rotation ===
-There is a quaternion representing the orientation of the robot coordinate frame relative to the ground coordinate frame, and given a vector in the robot frame (say the direction that the robot is pointing) you can use that quaternion to get the same vector in the ground frame. 
-
 === Quaternion concatenation ===
 Suppose you have three frames, say frames A, B, and C. You know the quaternion '''q'''<sub>''ba''</sub> which gives you a vector in frame B if you know it in A, and quaternion '''q'''<sub>''cb''</sub> which gives you the vector in C if you know it in B. Now you have a vector in A and want to know it in C. Equivalently, you want to get rid of frame B and be able to jump straight from A to C. You can do that by properly concatenating the quaternions. The operation is called quaternion multiplication. This multiplication can be derived from the properties of the quaternion and the distributive law, but it ends up being a weird multiplication. In quaternions, '''q'''<sub>''a''</sub>'''q'''<sub>''b''</sub>&ne;'''q'''<sub>''b''</sub>'''q'''<sub>''a''</sub>. The commutative law doesn't apply, and the order in which you multiply things matters. However, this is exactly what we need, since a 45&deg; pitch up followed by a 135&deg; yaw right isn't the same as a 135&deg; yaw right followed by a 45&deg; pitch up.
 
