@@ -1,0 +1,24 @@
+Magnetic compasses are cheap and easy to read. However, I don't trust them on robots. It seems like there are too many external fields to corrupt the measurement. I have had good luck with a rotation rate sensor ("gyroscope") to make a gyrocompass.
+
+== 2D Theory ==
+If the robot were guaranteed to travel only in two dimensions, then we would only need a single axis gyroscope. The sensitive axis would be vertical, and as the robot steers, it would rotate around that axis. In this case, the compass would be simple. It would be a straightforward application of numerical integration. The compass would report a signal proportional to the rate of change of yaw. We would measure this rate frequently, and also accurately measure the time between measurements. The rate of change would be multiplied by the time between measurements to get the amount of change in that time increment, which would then just be added to the current heading. The sensor needs calibration, since it doesn't report a floating-point number which is equal to rotation in radians/second, but an integer DN value which is linearly related to the rotation rate.
+
+*''d''&beta;/''dt''=''g''<sub>&beta;</sub>''m''<sub>&beta;</sub>+''b''<sub>&beta;</sub>
+
+where:
+*&beta; is the robot heading
+*''t'' is time
+*''g''<sub>&beta;</sub> is the yaw rate measurement in DN
+*''m''<sub>&beta;</sub> is the sensitivity. Since we multiply DN by this number to get radians/second, the units of ''m''<sub>&beta;</sub> are (radians/second)/DN.
+*''b''<sub>&beta;</sub> is the offset in radians/second. When the sensor is sitting perfectly still, it may not report zero DN. The sensor may report a two's complement signed number, with rotation one way as positive and rotation the other way as negative, In this case the design zero-rate value is intended to be zero, but sensor errors make it nonzero. Or, the sensor may report an unsigned number, in which case zero DN is the full-scale rotation rate one direction, while all ones is the full-scale rotation rate the other direction, and the design zero-rotation measurement is specifically nonzero.
+
+=== Calibration ===
+==== Zero-rate offset: Average-G ====
+Measuring the zero-rate offset ''b''<sub>&beta;</sub> is pretty simple, since it is easy to get the robot in that condition: Just stop the robot. When the robot is sitting at the start line before we tell it to go, it is in perfect condition to measure this offset.
+
+The old Apollo guidance system did something like this before every major maneuver, particularly in program P63 which actually landed on the moon. Ten seconds before it fired up the engines, it made sure that everything was quiet, particularly the steering jets. The astronauts stood as still as they could. It rapidly sampled the output from the accelerometers for five seconds, then averaged the values to get the zero-g offset. This was called "average-g". In the Apollo case, the "g" stood for g-force. In our case, we will make the "g" stand for gyro.
+
+What I did last year is have a button on the robot which told it to go. From the time that the robot brain was reset to the time that it was given the go command, it continuously sampled all the gyroscopes. It had a buffer large enough to hold 15 seconds worth of measurements. Since the button-push itself moved the robot and disrupted the average-g, it used only the first 10 seconds of the buffer to calculate the zero-rate average. What this means is that the robot must be set on the line and left perfectly still for at least 15 seconds before the go button is pushed.
+
+Once the buffer is accumulated, it's a simple sum and divide to get the average.
+
