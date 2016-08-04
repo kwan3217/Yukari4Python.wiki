@@ -114,5 +114,14 @@ Now, we do the following:
 
 This is all relatively straightforward. It mostly requires multiply and add, along with a couple of divide and square root. The only trigonometry is to transform from vector to heading in degrees.
 
+=== Calibration ===
+In the 2D case, we only calibrated one axis. For the 3D case, we will calibrate everything in a converging process.
+
+First, we calibrate each axis by aligning the sensitive axis of the gyro as closely as possible to the rotation axis of the turntable. We record data on each axis and calibrate each as if it was perfectly aligned.
+
+Next, we can use the measurement and rough calibration of the two axes which are out of the axis of rotation to get a better idea of how well-aligned each axis was. If the rotation axis was perfectly parallel to one sensor axis, it would be perfectly perpendicular to the other axes, and they would record zero rotation. Since the data was actually recorded a little off parallel, we can use the value measured by the other axes to get an idea of how far off we are. The square root of the sum of the squares ([https://en.wikipedia.org/wiki/Pythagorean_theorem RSS]) of the signals recorded by the other axes will be the proportional to the sine of the angle between the sensitive axis and the sensor axis, and the signal recorded by the sensitive axis will be proportional to the cosine. We then use this to figure out the angle, and divide by the cosine of the angle to get the improved scale factor. We don't have to record any more data to do this step. Once we have improved each axis, we can iterate on this step until convergence. Note that we don't assume that the misalignment is the same for all axes, we calculate the angle difference separately each time.
+
+When I did this last year, I calibrated each axis as a 2D sensor by physically setting the sensor up on edge so that each sensor axis was parallel to the rotation axis in turn. I then spun the table manually a counted integer number of times, then spun it backwards the same number of times so that ideally the sensor was back in the same orientation. This allowed me to see if the scale factor was different positive or negative (it wasn't). I then got all the data, did an average-G on the part before I moved the turntable, then did one coarse and one iteration of fine tuning for each axis. This was all done with an [https://en.wikipedia.org/wiki/IDL_(programming_language) IDL] script, but could have been done with a spreadsheet or in Python.
+
 == References ==
 [http://dx.doi.org/10.2514/2.2824 AIAA 2000-4302] ''A Review of Attitude Kinematics for Aircraft Flight Simulation''
