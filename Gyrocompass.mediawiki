@@ -37,3 +37,50 @@ Gyroscopes are designed to be very linear, in that twice the rotation rate will 
 It is also possible to calibrate a gyroscope using a turntable with an uncontrolled speed, like a kitchen turntable ([https://en.wikipedia.org/wiki/Lazy_Susan "Lazy Susan"]). In this, no effort is made to control the speed. Instead, the turntable is marked. A mark is put on the turntable edge, and a similar mark is put on the table beneath the turntable. In the past, I have used a transparent turntable with black tape as the mark on both the turntable and the table beneath. I have also marked the outside edge such to be visible from a video camera placed off to the side. The vertical edge of a block set on the table between the turntable and the camera was the stationary mark.
 
 Once the turntable is marked, put the robot brain on the turntable and do the same Average-G as before. Then manually spin the table a counted integer number of rotations. You can integrate the (corrected-for-offset) DNs to get a total number of DN-seconds, and multiply the number of rotations by 2&pi; to get the number of radians turned. Then, it is as simple as dividing the number of radians rotated by the number of DN-seconds counted, to get the calibration in radians/(DN-second) which equals (radians/second)/DN.
+
+== 3D theory ==
+If you don't believe that the robot pitch and roll is significant, or you believe that they will cancel out, then 2D theory will be fine. However, 3D theory isn't that much more complicated, and works in either case. Once we implement the 3D theory, we might as well use it.
+
+=== Axis and Angle ===
+Rotations between two 2D coordinate frames with a common origin is simply the angle between the frames. If you rotate one frame by that angle, it will match the second frame.
+
+3D coordinate systems are harder. It will require at least 3 numbers, one for each of pitch, yaw, and roll. Due to complicated reasons, all possible representations with 3 numbers have a singularity and are [https://en.wikipedia.org/wiki/Gimbal_lock not valid] for some orientations. It is possible to make representations with 4 numbers which are free of singularities in all possible orientations. Our representation can be designed such that the singularities are when the robot has its nose pointed in places we don't expect it to be, such as straight up or down. However, the actual math for a 4-number representation isn't that much harder to understand, and is implementable without a round-trip through trig-land. This means it will actually take less time to compute on board.
+
+It is [https://en.wikipedia.org/wiki/Euler%27s_rotation_theorem provable] that given any two coordinate frames with the same origin, you can rotate one frame to match the other by rotating around a certain axis by a certain angle. This means that one intuitive way of representing a rotation is by axis-and-angle. You specify three numbers to specify the axis of rotation, and one more number stating how much to rotate the frame. Since the points along the axis don't change (that's what makes it an axis) the coordinates of the axis vector have the same value in either frame.
+
+The axis-and-angle representation is intuitive, but requires a round-trip through trig-land to actually use.
+
+=== Quaternions ===
+It doesn't really matter what quaternions are, except that a quaternion is four numbers representing a rotation in 3 dimensions, that doesn't require a round-trip through trig-land. 
+
+However, to get a common vocabulary with the literature on the subject, we will talk a bit about what a quaternion is. A quaternion is an extension of the concept of complex numbers into higher dimensions. It turns out that there is no consistent way to include division into an algebra of complex numbers with three components, one real and two perpendicular imaginary components '''i''' and '''j'''. However, there is a way to do so with ''four'' components. Therefore a quaternion is a complex number with one real part and three independent scalar parts, '''i''', '''j''', and '''k'''. Alternatively, a quaternion can be thought of as a number with a real ''scalar'' part and an imaginary  ''vector'' part. 
+
+*'''q'''=''q<sub>0</sub>''+''q<sub>x</sub>'''''i'''+''q<sub>y</sub>'''''j'''+''q<sub>x</sub>'''''k'''
+
+Given a unit-vector axis '''e''' and an angle &alpha; in the axis and angle rotation, the quaternion is:
+
+*'''q'''=''e<sub>x</sub>''sin(&alpha;/2)'''i'''+''e<sub>y</sub>''sin(&alpha;/2)'''j'''+''e<sub>z</sub>''sin(&alpha;/2)'''k'''+cos(&alpha;/2)
+
+In particular, if the rotation angle is zero, then the vector parts are multiplied by the sine of zero, and the scalar part is the cosine of zero, and we will end up with a quaternion which is equal to the pure real number 1. This is the identity quaternion, which represents a rotation of zero degrees around any axis.
+
+All quaternions that represent a rotation have unit length, meaning the sum of the squares of each component is equal to 1. This is much like a unit vector, where the sum of the squares of all three components equal 1. We call these ''unit quaternions''. There are quaternions which aren't unit quaternions, but they don't represent rotations.
+
+=== Vector rotation ===
+There is a quaternion representing the orientation of the robot coordinate frame relative to the ground coordinate frame, and given a vector in the robot frame (say the direction that the robot is pointing) you can use that quaternion to get the same vector in the ground frame. 
+
+=== Quaternion concatenation ===
+Suppose you have three frames, say frames A, B, and C. You know the quaternion '''q'''<sub>''ba''</sub> which gives you a vector in frame B if you know it in A, and quaternion '''q'''<sub>''cb''</sub> which gives you the vector in C if you know it in B. Now you have a vector in A and want to know it in C. Equivalently, you want to get rid of frame B and be able to jump straight from A to C. You can do that by properly concatenating the quaternions. The operation is called quaternion multiplication. This multiplication can be derived from the properties of the quaternion and the distributive law, but it ends up being a weird multiplication. In quaternions, '''q'''<sub>''a''</sub>'''q'''<sub>''b''</sub>&ne;'''q'''<sub>''b''</sub>'''q'''<sub>''a''</sub>. The commutative law doesn't apply, and the order in which you multiply things matters. However, this is exactly what we need, since a 45&deg; pitch up followed by a 135&deg; yaw right isn't the same as a 135&deg; yaw right followed by a 45&deg; pitch up.
+
+Performing the quaternion multiplication is a job for a quaternion library routine. You think about it hard, just once, to write the routine, then call it wherever it is needed.
+
+=== Quaternion conjugate ===
+The [https://en.wikipedia.org/wiki/Complex_conjugate complex conjugate] of a normal two-part complex number is the number with the negative of the imaginary part, but the same real part. Similarly for a quaternion, the quaternion conjugate has all three imaginary parts negated and the real part not negated. In terms of axis and angle, this represents the axis pointing the opposite direction, so it represents the opposite rotation.
+
+If you concatenate any rotation quaternion with its conjugate, you will get the identity quaternion with real part 1 and imaginary parts zero.
+
+The symbol for the conjugate of quaternion '''q''' is '''q'''' (q-prime).
+
+=== Vector transformation ===
+To transform a vector '''v'''<sub>from</sub> from one frame to another with a quaternion '''q''', you use quaternion concatenation (multiplication). First, the vector is treated as a quaternion with zero real part, IE it is a pure vector number, as would be expected. Then, the following operation is performed:
+
+*'''v'''<sub>to</sub>='''q''' '''v'''<sub>from</sub> '''q''''
