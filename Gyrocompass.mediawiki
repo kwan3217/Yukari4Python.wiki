@@ -90,7 +90,29 @@ This can be proven, but doing so doesn't add much to our understanding. You can 
 === Quaternion derivative ===
 Now we are getting to the good part. 
 
-If you measure the rotation rate of the robot frame with respect to the ground, ''in the robot frame'', you can use this to calculate the derivative of the 
+If you measure the rotation rate of the robot frame with respect to the ground, ''in the robot frame'', you can use this to calculate the derivative of the frame qaternion with the following recipe:
 
-=== References ===
+* ''d'''''q'''/''dt''='''q''' '''&omega;'''/2
+
+where:
+*'''q''' is the quaternion describing the robot orientation
+*''t'' is time
+*'''&omega;''' is the rotation rate of the robot in radians/second. This is directly available from the calibrated gyro reading.
+
+=== 3D compass ===
+Now we have all the parts to build up our 3D compass. Initially we define a quaternion such that the robot's acceleration vector (as measured by the accelerometer) is vertical and its nose is pointed at the first waypoint. As a first approximation we can ignore the accelerometer and pretend the robot is level.
+
+Now, we do the following:
+
+#Read the gyrocompass and take note of the time between this readout and the last readout
+#Calibrate the gyrocompass reading and time interval into physical units, radians/second and seconds.
+#Calcualte the quaternion derivative
+#Multiply the derivative by the time interval and add it to the original quaternion
+#Force the new orientation quaternion to unit length
+#Use the quaternion to tranform the nose vector of the robot from the robot frame to the ground frame
+#Use <code>atan2()</code> to get the heading from the nose vector in ground frame coordinates
+
+This is all relatively straightforward. It mostly requires multiply and add, along with a couple of divide and square root. The only trigonometry is to transform from vector to heading in degrees.
+
+== References ==
 [http://dx.doi.org/10.2514/2.2824 AIAA 2000-4302] ''A Review of Attitude Kinematics for Aircraft Flight Simulation''
