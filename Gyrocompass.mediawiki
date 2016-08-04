@@ -22,3 +22,18 @@ What I did last year is have a button on the robot which told it to go. From the
 
 Once the buffer is accumulated, it's a simple sum and divide to get the average.
 
+==== Scale factor: Record Player ====
+It is much harder to put a constant rotation rate on a gyroscope. One way to do so is with a spin table, such as an old record player. I happen to have one, but I haven't tried it for this purpose, so this is all theoretical.
+
+To use a turntable, you need to be able to put the robot brain and gyro on the turntable, and put a battery on there too such that no power cords are needed, and put a logging system on the robot brain directly so that no data cords are needed. This way the table can spin freely and unimpeded.
+
+Put the equipment on the turntable and start it recording while the turntable is stopped. Then, turn it on, wait for it to come up to speed, then turn it off. The time you spend before the recording starts is the Average-G for the calibration.
+
+Turntables are designed to spin very accurately at a given rate, either 33 1/3 RPM or 45 RPM. They are accurate because if they are far off, then the pitch which is recorded on the record will not be played back accurately. However, it is still difficult to tell if the record is in fact spinning at the required rate. If you trust the spin rate, then it is relatively easy to calibrate the gyroscope.
+
+Gyroscopes are designed to be very linear, in that twice the rotation rate will produce very close to twice the DN, and ''n'' times the rotation rate will produce ''n'' times the signal. This is true from zero to the full-scale reading, and nonlinearity is documented in the data sheet, and typically about 1% or less.
+
+==== Scale factor: Lazy Susan ====
+It is also possible to calibrate a gyroscope using a turntable with an uncontrolled speed, like a kitchen turntable ([https://en.wikipedia.org/wiki/Lazy_Susan "Lazy Susan"]). In this, no effort is made to control the speed. Instead, the turntable is marked. A mark is put on the turntable edge, and a similar mark is put on the table beneath the turntable. In the past, I have used a transparent turntable with black tape as the mark on both the turntable and the table beneath. I have also marked the outside edge such to be visible from a video camera placed off to the side. The vertical edge of a block set on the table between the turntable and the camera was the stationary mark.
+
+Once the turntable is marked, put the robot brain on the turntable and do the same Average-G as before. Then manually spin the table a counted integer number of rotations. You can integrate the (corrected-for-offset) DNs to get a total number of DN-seconds, and multiply the number of rotations by 2&pi; to get the number of radians turned. Then, it is as simple as dividing the number of radians rotated by the number of DN-seconds counted, to get the calibration in radians/(DN-second) which equals (radians/second)/DN.
